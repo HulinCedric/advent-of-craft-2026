@@ -12,13 +12,36 @@ _Suivre un vrai message dans le code, et faire des tests votre boucle de feedbac
 
 ### Qu’est-ce qui vous a surpris ?
 
-Trois tests, dans un ordre qui permet de bien comprendre la logique de l'enigme.
+Les trois tests fournis forment déjà une démarche. Le premier, vert, montre comment envoyer un signal et lire où il
+arrive. Le deuxième demande à quelle heure il atteint Alberon. Le troisième ne passe qu’une fois cette heure trouvée, et
+son message d’échec révèle le code de la porte. Lus dans l’ordre, ils expliquent l’énigme.
+
+J’ai aussi été surpris d’aller aussi vite sans lire une seule ligne du câblage, alors qu’Alberon prévient de ne pas en
+croire les commentaires.
 
 ### Qu’avez-vous appris, avec vos mots ?
 
-Learning test (un test qui peut être supprimé une fois).
-Mode black box.
+- **Tester en boîte noire.** Je n’ai utilisé que l’API publique (`Town.Send`) et observé ce qui en sortait, sans lire ni
+  modifier le code de production. Les tests sont devenus ma boucle de feedback.
+- **Laisser l’échec donner la réponse.** Pour trouver l’heure, un test jetable envoie un signal à chaque heure et échoue
+  dès que l’un d’eux atteint Alberon : le message d’échec donne l’heure. Pour le code, une assertion que je savais
+  fausse : son message montre la vraie valeur, que je reporte dans le test pour le passer au vert.
+- **Test de caractérisation, plutôt que learning test.** J’appelais ça un learning test, mais ce terme (Kent Beck, puis
+  Clean Code) vise l’apprentissage d’une API ou d’une bibliothèque externe, qu’on ne possède pas. Ici, c’est le système
+  lui-même que je découvrais : cela correspond aux tests de caractérisation de Michael Feathers (_Working Effectively
+  with Legacy Code_), qui figent ce que le code fait réellement, pas ce qu’il devrait faire. Sa recette est exactement
+  la mienne : écrire une assertion qu’on sait fausse, laisser l’échec dire le comportement, puis faire attendre ce
+  comportement au test.
+- **Garder ou jeter.** Le test du code de la porte décrit un comportement : il peut rester comme filet de sécurité. La
+  boucle sur les heures n’est qu’une sonde : elle a servi à découvrir, elle peut être supprimée.
 
 ### Que ferez-vous autrement lundi ?
 
-Rien, l'approche m'a permis de ne pas ouvrir le code de production qui est difficile a suivre. J'ai pu être très rapide grace a cela, sans trop reflechir.
+Devant du code legacy difficile à suivre, commencer par des tests de caractérisation à travers son API publique avant
+d’ouvrir l’implémentation. Ils répondent vite et protègent ensuite les modifications.
+
+Supprimer les sondes une fois la réponse trouvée, au lieu de les laisser en rouge dans la suite.
+
+Me méfier de la force brute : la consigne demandait de ne pas essayer chaque heure une par une, car chaque signal passe
+par le vrai câblage. Sur un vrai système, avec des effets de bord, ma boucle aurait été un risque. Il faudrait d’abord
+réduire le champ des essais.
