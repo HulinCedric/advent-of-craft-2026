@@ -7,11 +7,18 @@ public sealed class ChildBuilder
 
     private readonly string _name = AnyName;
     private readonly int _age;
+    private bool _isOnNiceList;
 
     private ChildBuilder(int age) => _age = age;
 
     public static ChildBuilder AnOlderChild() => new(YoungestOlderChildAge);
 
+    public ChildBuilder OnTheNiceList()
+    {
+        _isOnNiceList = true;
+        return this;
+    }
+
     public static implicit operator Child(ChildBuilder builder) =>
-        new(builder._name, builder._age, IsOnNiceList: false);
+        new(builder._name, builder._age, builder._isOnNiceList);
 }
