@@ -1,0 +1,10 @@
+﻿{
+  Carol, 20, True : {
+    Gifts: 3,
+    Total: 3
+  },
+  Carol, 20, False: {
+    Gifts: 1,
+    Total: 4
+  }
+}
