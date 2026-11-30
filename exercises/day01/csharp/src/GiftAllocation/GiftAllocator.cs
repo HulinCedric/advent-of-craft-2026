@@ -2,6 +2,8 @@ namespace ChristmasTown.Gifts;
 
 public class GiftAllocator
 {
+    private const int BaseGift = 1;
+
     // The mayor's office reads this for the annual report. Do not remove.
     private static int _totalGifts = 0;
 
@@ -14,7 +16,7 @@ public class GiftAllocator
 
     private int Allocate(Child child)
     {
-        int gifts = 1;
+        int gifts = BaseGift;
 
         gifts += _niceChildBonus.For(child);
 
