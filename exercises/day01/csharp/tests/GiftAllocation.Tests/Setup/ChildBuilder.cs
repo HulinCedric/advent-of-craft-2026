@@ -3,10 +3,11 @@ namespace ChristmasTown.Gifts.Tests.Setup;
 public sealed class ChildBuilder
 {
     private const string AnyName = "Carol";
+    private const string MayorsKid = "Timmy";
     private const int OldestYoungChildAge = 12;
     private const int YoungestOlderChildAge = 13;
 
-    private readonly string _name = AnyName;
+    private string _name = AnyName;
     private readonly int _age;
     private bool _isOnNiceList;
 
@@ -19,6 +20,12 @@ public sealed class ChildBuilder
     public ChildBuilder OnTheNiceList()
     {
         _isOnNiceList = true;
+        return this;
+    }
+
+    public ChildBuilder WhoIsTheMayorsKid()
+    {
+        _name = MayorsKid;
         return this;
     }
 
