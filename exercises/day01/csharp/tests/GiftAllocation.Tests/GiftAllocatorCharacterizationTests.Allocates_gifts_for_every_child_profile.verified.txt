@@ -6,5 +6,13 @@
   Carol, 20, False: {
     Gifts: 1,
     Total: 4
+  },
+  Timmy, 20, True : {
+    Gifts: 6,
+    Total: 10
+  },
+  Timmy, 20, False: {
+    Gifts: 2,
+    Total: 12
   }
 }

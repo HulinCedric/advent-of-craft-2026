@@ -14,7 +14,7 @@ public class GiftAllocatorCharacterizationTests
                     Gifts = allocator.Allocate(childName, age, nice),
                     Total = GiftAllocator.TotalGifts
                 },
-                ["Carol"],
+                ["Carol", "Timmy"],
                 [20],
                 [true, false]);
     }
