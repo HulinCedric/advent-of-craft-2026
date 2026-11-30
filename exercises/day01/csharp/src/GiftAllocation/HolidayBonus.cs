@@ -7,5 +7,5 @@ public sealed class HolidayBonus
     private const int ExtraGifts = 1;
     private const int NoGift = 0;
 
-    public int For(Child child) => child is { IsNice: true, Age: < AgeLimit } ? ExtraGifts : NoGift;
+    public int For(Child child) => child is { IsOnNiceList: true, Age: < AgeLimit } ? ExtraGifts : NoGift;
 }
