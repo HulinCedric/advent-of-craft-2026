@@ -29,6 +29,22 @@ public class GiftAllocatorShould
     public void Double_the_safety_toy_of_the_mayors_kid() =>
         TheGiftsFor(AYoungChild().WhoIsTheMayorsKid()).Should().Be(4);
 
+    [Fact]
+    public void Give_a_holiday_season_bonus_to_a_little_child_on_the_nice_list() =>
+        TheGiftsFor(ALittleChild().OnTheNiceList()).Should().Be(5);
+
+    [Fact]
+    public void Give_no_holiday_season_bonus_to_a_little_child_off_the_nice_list() =>
+        TheGiftsFor(ALittleChild()).Should().Be(2);
+
+    [Fact]
+    public void Give_no_holiday_season_bonus_to_a_young_child_on_the_nice_list() =>
+        TheGiftsFor(TheYoungestYoungChild().OnTheNiceList()).Should().Be(4);
+
+    [Fact]
+    public void Give_the_mayors_kid_his_holiday_season_bonus_after_doubling_his_gifts() =>
+        TheGiftsFor(ALittleChild().OnTheNiceList().WhoIsTheMayorsKid()).Should().Be(9);
+
     private static int TheGiftsFor(Child child) =>
         new GiftAllocator(new AnnualReport()).Allocate(child.Name, child.Age, child.IsOnNiceList);
 }
