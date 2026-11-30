@@ -4,8 +4,8 @@ public class GiftAllocator
 {
     private const int BaseGift = 1;
 
-    // The mayor's office reads this for the annual report. Do not remove.
-    private static int _totalGifts = 0;
+    // The mayor's office reads this total for its annual report.
+    private static readonly AnnualReport MayorsAnnualReport = new();
 
     private readonly NiceListBonus _niceListBonus = new();
     private readonly SafetyToy _safetyToy = new();
@@ -20,9 +20,9 @@ public class GiftAllocator
                     * _mayorsKidDouble.FactorFor(child)
                     + _holidaySeasonBonus.For(child);
 
-        _totalGifts += gifts;
+        MayorsAnnualReport.Record(gifts);
         return gifts;
     }
 
-    public static int TotalGifts => _totalGifts;
+    public static int TotalGifts => MayorsAnnualReport.TotalGifts;
 }
