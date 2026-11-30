@@ -15,7 +15,7 @@ public class GiftAllocatorCharacterizationTests
                     Total = GiftAllocator.TotalGifts
                 },
                 ["Carol", "Timmy"],
-                [20],
+                [12, 13, 14, 20],
                 [true, false]);
     }
 }
