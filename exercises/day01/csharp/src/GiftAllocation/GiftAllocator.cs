@@ -12,6 +12,14 @@ public class GiftAllocator
     private readonly MayorsKidDouble _mayorsKidDouble = new();
     private readonly HolidaySeasonBonus _holidaySeasonBonus = new();
 
+    private readonly AnnualReport _annualReport;
+
+    public GiftAllocator() : this(MayorsAnnualReport)
+    {
+    }
+
+    public GiftAllocator(AnnualReport annualReport) => _annualReport = annualReport;
+
     public int Allocate(string childName, int age, bool nice) => Allocate(new Child(childName, age, nice));
 
     private int Allocate(Child child)
@@ -20,7 +28,7 @@ public class GiftAllocator
                     * _mayorsKidDouble.FactorFor(child)
                     + _holidaySeasonBonus.For(child);
 
-        MayorsAnnualReport.Record(gifts);
+        _annualReport.Record(gifts);
         return gifts;
     }
 
