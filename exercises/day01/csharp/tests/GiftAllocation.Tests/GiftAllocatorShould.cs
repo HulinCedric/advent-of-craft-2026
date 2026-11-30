@@ -1,3 +1,4 @@
+using ChristmasTown.Gifts.Tests.Setup;
 using FluentAssertions;
 using static ChristmasTown.Gifts.Tests.Setup.ChildBuilder;
 
@@ -45,6 +46,18 @@ public class GiftAllocatorShould
     public void Give_the_mayors_kid_his_holiday_season_bonus_after_doubling_his_gifts() =>
         TheGiftsFor(ALittleChild().OnTheNiceList().WhoIsTheMayorsKid()).Should().Be(9);
 
+    [Fact]
+    public void Record_every_allocation_in_the_annual_report()
+    {
+        var annualReport = new AnnualReport();
+        var allocator = new GiftAllocator(annualReport);
+
+        allocator.AllocateGiftsTo(AnOlderChild());
+        allocator.AllocateGiftsTo(AnOlderChild().OnTheNiceList().WhoIsTheMayorsKid());
+
+        annualReport.TotalGifts.Should().Be(7);
+    }
+
     private static int TheGiftsFor(Child child) =>
-        new GiftAllocator(new AnnualReport()).Allocate(child.Name, child.Age, child.IsOnNiceList);
+        new GiftAllocator(new AnnualReport()).AllocateGiftsTo(child);
 }
