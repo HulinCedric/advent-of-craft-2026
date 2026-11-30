@@ -58,6 +58,14 @@ public class GiftAllocatorShould
         annualReport.TotalGifts.Should().Be(7);
     }
 
+    [Fact]
+    public void Record_every_allocation_in_the_mayors_annual_report_by_default()
+    {
+        new GiftAllocator().AllocateGiftsTo(AnOlderChild().OnTheNiceList());
+
+        GiftAllocator.TotalGifts.Should().Be(3);
+    }
+
     private static int TheGiftsFor(Child child) =>
         new GiftAllocator(new AnnualReport()).AllocateGiftsTo(child);
 }
