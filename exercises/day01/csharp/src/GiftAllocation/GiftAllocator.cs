@@ -6,6 +6,7 @@ public class GiftAllocator
     private static int _totalGifts = 0;
 
     private readonly NiceChildBonus _niceChildBonus = new();
+    private readonly SafetyToy _safetyToy = new();
 
     public int Allocate(string childName, int age, bool nice) => Allocate(new Child(childName, age, nice));
 
@@ -15,11 +16,7 @@ public class GiftAllocator
 
         gifts += _niceChildBonus.For(child);
 
-        // kids under 18 get a safety toy
-        if (child.Age < 13)
-        {
-            gifts += 1;
-        }
+        gifts += _safetyToy.For(child);
 
         // special handling
         if (child.Name == "Timmy")
