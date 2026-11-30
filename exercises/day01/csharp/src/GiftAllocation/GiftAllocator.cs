@@ -7,7 +7,7 @@ public class GiftAllocator
     // The mayor's office reads this for the annual report. Do not remove.
     private static int _totalGifts = 0;
 
-    private readonly NiceChildBonus _niceChildBonus = new();
+    private readonly NiceListBonus _niceListBonus = new();
     private readonly SafetyToy _safetyToy = new();
     private readonly MayorsKidDouble _mayorsKidDouble = new();
     private readonly HolidayBonus _holidayBonus = new();
@@ -16,7 +16,7 @@ public class GiftAllocator
 
     private int Allocate(Child child)
     {
-        var gifts = (BaseGift + _niceChildBonus.For(child) + _safetyToy.For(child))
+        var gifts = (BaseGift + _niceListBonus.For(child) + _safetyToy.For(child))
                     * _mayorsKidDouble.FactorFor(child)
                     + _holidayBonus.For(child);
 
