@@ -10,7 +10,7 @@ public class GiftAllocator
     private readonly NiceListBonus _niceListBonus = new();
     private readonly SafetyToy _safetyToy = new();
     private readonly MayorsKidDouble _mayorsKidDouble = new();
-    private readonly HolidayBonus _holidayBonus = new();
+    private readonly HolidaySeasonBonus _holidaySeasonBonus = new();
 
     public int Allocate(string childName, int age, bool nice) => Allocate(new Child(childName, age, nice));
 
@@ -18,7 +18,7 @@ public class GiftAllocator
     {
         var gifts = (BaseGift + _niceListBonus.For(child) + _safetyToy.For(child))
                     * _mayorsKidDouble.FactorFor(child)
-                    + _holidayBonus.For(child);
+                    + _holidaySeasonBonus.For(child);
 
         _totalGifts += gifts;
         return gifts;
