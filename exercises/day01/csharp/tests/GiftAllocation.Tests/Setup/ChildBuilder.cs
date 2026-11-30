@@ -3,6 +3,7 @@ namespace ChristmasTown.Gifts.Tests.Setup;
 public sealed class ChildBuilder
 {
     private const string AnyName = "Carol";
+    private const int OldestYoungChildAge = 12;
     private const int YoungestOlderChildAge = 13;
 
     private readonly string _name = AnyName;
@@ -10,6 +11,8 @@ public sealed class ChildBuilder
     private bool _isOnNiceList;
 
     private ChildBuilder(int age) => _age = age;
+
+    public static ChildBuilder AYoungChild() => new(OldestYoungChildAge);
 
     public static ChildBuilder AnOlderChild() => new(YoungestOlderChildAge);
 
