@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0]
+done: [0, 1]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -55,3 +55,59 @@ Supprimer les sondes une fois la réponse trouvée, au lieu de les laisser en ro
 Assumer l’énumération quand elle est sensée : un test jetable, un petit domaine connu, une intention lisible. Ce n’est
 pas de la force brute aveugle, et ce n’est pas un mauvais réflexe. Je garderai la prudence pour les cas où le domaine
 est grand ou où chaque essai a des effets de bord, comme le rappelait la consigne pour le vrai câblage.
+
+## Jour 01 : Le répartiteur de cadeaux qui n’arrêtait pas de casser
+
+_Se fier à ce que fait le code, pas à ses commentaires : le figer par un test, puis le casser exprès pour voir le test réagir_
+
+### Qu’est-ce qui vous a surpris ?
+
+Mon envie d’aller plus loin dans le refactoring. Pendant le live, j’ai voulu redesigner, alors que je n’avais pas les
+éléments pour faire émerger un design qui matérialise une connaissance que je n’ai pas encore. Voir un pattern ne veut
+pas dire qu’il faut extrapoler : ça demande de la discipline.
+
+L’exercice est justement conçu pour voir où l’on s’arrête. Un des auteurs distingue trois niveaux : le refactoring de
+surface, le redesign et la refonte, qui n’est plus du refactoring. Avec YAGNI, un refactoring de surface suffit ici :
+un autre crafter s’est contenté de supprimer les commentaires, et le code, qui tient dans une seule fonction, reste
+lisible pour une nouvelle recrue.
+
+Et les commentaires mentent vraiment : « under 18 » pour une limite à 13 ans, « special handling » pour le double du
+fils du maire. Le total statique du maire, vestige de singleton, était la peau de banane : il rend les tests dépendants
+de leur ordre dès qu’on en ajoute.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Un golden master en combinaisons.** `Combination()` de Verify croise les prénoms, les âges et la liste des enfants
+  sages. Je l’ai élargi une règle à la fois, en relisant chaque rapport avant de l’approuver. Un rapport avec trois
+  enfants ne prouve rien.
+- **Casser exprès.** Avant de remplacer le golden master par des tests de comportement, j’ai introduit des mutations à
+  la main : montants, frontières d’âge, ordre du double et du bonus. Toutes ont fait échouer un test.
+- **« Do not remove » protège une fonctionnalité, pas un membre.** Le bureau du maire lit le total pour son rapport
+  annuel ; le champ statique n’est qu’un détail. Je l’ai déplacé dans un `AnnualReport` injectable (le « Parameterize
+  Constructor » de Michael Feathers), sans toucher la signature ni le journal de livraison.
+- **Le code comme spécification.** Dans du legacy, le code fait foi. Un commentaire qui ment ou une règle obscure, comme
+  Timmy reconnu à son prénom, se remonte au métier : c’est de là que viendront les vraies évolutions, et donc le bon
+  moment pour redesigner.
+- **Deux designs, deux compromis.** Une formule explicite, `(base + liste + jouet) × double + bonus`, rend visible
+  l’ordre, qui est une règle métier : le bonus de fin d’année n’est pas doublé. Un pipeline de règles autoportées vide
+  l’allocator de toute logique et permet d’ajouter une règle sans le toucher, comme des remises sur un prix ; mais
+  l’ordre se cache alors dans la position d’un élément d’une liste, et seuls les tests le protègent. Un multiplicateur
+  n’est pas une accumulation.
+- **Le SRP entre règle et allocator.** Une règle sait si elle s’applique et ce qu’elle vaut ; l’allocator sait comment
+  les règles se combinent.
+- **La primitive obsession, avec mesure.** Un nombre de cadeaux et un facteur dans le même `int`, ce sont deux concepts
+  mélangés. J’ai gardé les `int` : c’est assumé à cette échelle.
+- **Des tests qui se lisent.** FluentAssertions, un `ChildBuilder` et un petit DSL dans le vocabulaire du brief
+  (`ALittleChild().OnTheNiceList().WhoIsTheMayorsKid()`), avec des résultats attendus littéraux, jamais calculés.
+
+### Que ferez-vous autrement lundi ?
+
+Décider avant de refactorer jusqu’où aller : surface, redesign ou refonte, avec YAGNI comme garde-fou. Sans besoin
+d’évolution, m’arrêter à un code lisible et à une suite de tests solide.
+
+Remonter au métier les commentaires qui mentent et les règles obscures, au lieu de les figer dans un design.
+
+Garder le redesign pour la première vraie évolution : le filet de tests est en place, le refactoring sera rapide à ce
+moment-là.
+
+Casser le code exprès avant de faire confiance à une suite de tests.
