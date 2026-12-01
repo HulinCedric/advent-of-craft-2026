@@ -1,10 +1,9 @@
 namespace ChristmasTown.Gifts;
 
-public sealed class MayorsKidDouble
+public sealed class MayorsKidDouble : IGiftRule
 {
     private const string MayorsKid = "Timmy";
     private const int Double = 2;
-    private const int Unchanged = 1;
 
-    public int FactorFor(Child child) => child.Name == MayorsKid ? Double : Unchanged;
+    public int ApplyTo(int gifts, Child child) => child.Name == MayorsKid ? gifts * Double : gifts;
 }
