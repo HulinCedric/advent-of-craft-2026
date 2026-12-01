@@ -2,11 +2,12 @@ namespace ChristmasTown.Gifts;
 
 public class GiftAllocator
 {
-    private const int BaseGift = 1;
+    private const int NoGift = 0;
 
     // The mayor's office reads this total for its annual report.
     private static readonly AnnualReport MayorsAnnualReport = new();
 
+    private readonly BaseGift _baseGift = new();
     private readonly NiceListBonus _niceListBonus = new();
     private readonly SafetyToy _safetyToy = new();
     private readonly MayorsKidDouble _mayorsKidDouble = new();
@@ -24,7 +25,8 @@ public class GiftAllocator
 
     private int Allocate(Child child)
     {
-        var gifts = BaseGift;
+        var gifts = NoGift;
+        gifts = _baseGift.ApplyTo(gifts, child);
         gifts = _niceListBonus.ApplyTo(gifts, child);
         gifts = _safetyToy.ApplyTo(gifts, child);
         gifts = _mayorsKidDouble.ApplyTo(gifts, child);
