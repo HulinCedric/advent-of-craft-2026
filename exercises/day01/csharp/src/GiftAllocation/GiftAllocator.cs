@@ -25,7 +25,7 @@ public class GiftAllocator
     private int Allocate(Child child)
     {
         var gifts = BaseGift;
-        gifts += _niceListBonus.For(child);
+        gifts = _niceListBonus.ApplyTo(gifts, child);
         gifts += _safetyToy.For(child);
         gifts *= _mayorsKidDouble.FactorFor(child);
         gifts += _holidaySeasonBonus.For(child);
