@@ -78,21 +78,14 @@ Workshop 3 builds toys, in batches, for the wishes the Letter Office accepted.
 
 ### Build batch
 
-The work a workshop does to build toys of one kind for several wishes at once.
+The work a workshop does to build toys of one kind for several wishes at once. A build batch builds one toy per
+wish, so it builds as many toys as it has wishes.
 
 - Identified by its **build batch number**: 88231-B. It looks like a letter number, but it is not one.
 - Example: 3 wooden trains, due on 15 Dec, for the wishes in letters 88231, 88307 and 88412, made by Pip, checked
   by Wren.
 - Not: a letter, nor a wish.
-- Replaces: Order (W3), Covers (W3).
-
-### Toys built
-
-How many toys a build batch builds.
-
-- Example: 3.
-- Not: how many gifts a parcel holds.
-- Replaces: Qty (W3).
+- Replaces: Order (W3), Covers (W3). The number of wishes it builds for replaces Qty (W3).
 
 ### Batch status
 
