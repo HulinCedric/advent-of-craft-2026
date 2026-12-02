@@ -9,4 +9,4 @@ public sealed record BuildBatch(
     IReadOnlyList<LetterNumber> ForWishesInLetters,
     Elf MadeBy,
     Elf CheckedBy,
-    BatchStatus Status);
+    BuildBatchStatus Status);

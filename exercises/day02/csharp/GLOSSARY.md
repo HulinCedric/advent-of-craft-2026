@@ -32,7 +32,7 @@ Someone who works in Xmas Town. The same elf can play several roles: Wren checks
 the sleigh at Dispatch.
 
 - Examples: Juniper, Pip, Wren.
-- Not: a role. Roles are what an elf did: read a letter, made or checked a batch, loaded a sleigh.
+- Not: a role. Roles are what an elf did: read a letter, made or checked a build batch, loaded a sleigh.
 - Replaces: the names behind Read by (LO), Made by and Checked by (W3), Loaded by (D).
 
 ### Toy
@@ -69,7 +69,7 @@ The toy a child asks for in a letter. A wish is identified by the number of its 
 Where the Letter Office stands on a wish.
 
 - Example: Accepted.
-- Not: the batch status or the parcel status.
+- Not: the build batch status or the parcel status.
 - Replaces: Status (LO).
 
 ## Workshop 3
@@ -87,7 +87,7 @@ wish, so it builds as many toys as it has wishes.
 - Not: a letter, nor a wish.
 - Replaces: Order (W3), Covers (W3). The number of wishes it builds for replaces Qty (W3).
 
-### Batch status
+### Build batch status
 
 Where Workshop 3 stands on a build batch.
 
@@ -138,7 +138,7 @@ The place in Xmas Town a parcel leaves from.
 Where Dispatch stands on a parcel.
 
 - Example: Delivered.
-- Not: the wish status or the batch status.
+- Not: the wish status or the build batch status.
 - Replaces: Status (D).
 
 ### Sleigh load
