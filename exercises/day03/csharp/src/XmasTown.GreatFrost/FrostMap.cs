@@ -18,22 +18,31 @@ public static class FrostMap
         {
             for (var x = 0; x < frost[y].Length; x++)
             {
-                if (frost[y][x] == 'X')
-                {
-                    map.Append('X');
-                }
-                if (frost[y][x] == '.')
-                {
-                    var cracks = CrackedNeighbours(frost, y, x);
-                    map.Append((char)('0' + cracks));
-                }
+                map.Append(DetermineRefreezing(frost, y, x));
             }
+
             if (y < frost.Length - 1)
             {
                 map.Append('\n');
             }
         }
+
         return map.ToString();
+    }
+
+    private static char? DetermineRefreezing(char[][] frost, int y, int x)
+    {
+        if (frost[y][x] == 'X')
+        {
+            return 'X';
+        }
+
+        if (frost[y][x] == '.')
+        {
+            return (char)('0' + CrackedNeighbours(frost, y, x));
+        }
+
+        return null;
     }
 
     private static int CrackedNeighbours(char[][] frost, int y, int x)
@@ -54,13 +63,13 @@ public static class FrostMap
     {
         var ny = y + dy;
         var nx = x + dx;
-             
+
         if (ny < 0 || ny >= frost.Length) return 0;
-                    
+
         if (nx < 0 || nx >= frost[ny].Length) return 0;
-                        
+
         if (frost[ny][nx] != 'X') return 0;
-                            
+
         return 1;
     }
 }
