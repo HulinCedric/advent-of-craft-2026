@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1]
+done: [0, 1, 2]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -111,3 +111,48 @@ Garder le redesign pour la première vraie évolution : le filet de tests est en
 moment-là.
 
 Casser le code exprès avant de faire confiance à une suite de tests.
+
+## Jour 02 : Trois services, un seul train
+
+_Avant de reprendre un nom, demandez-vous ce qu’il désigne pour chaque service_
+
+### Qu’est-ce qui vous a surpris ?
+
+Chaque formulaire se lit très bien seul. Les mots n’entrent en collision qu’une fois les trois réunis dans un même
+modèle : « Order » est une lettre pour le Letter Office et un ordre de fabrication pour le Workshop 3, dont le numéro
+88231-B ressemble à un numéro de lettre sans en être un. Il y a trois « Status » pour trois cycles de vie, deux « Qty »
+qui ne comptent pas la même chose, et « From » désigne tantôt un enfant, tantôt un quai.
+
+À la fin, je ne suis pas super à l’aise pour partager des modèles entre les contextes. Même si c’est le même nom, ça
+enlève une souplesse de modélisation. J’ai peut-être pris une mauvaise décision et mal interprété la demande
+d’Alberon.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Commencer à la main.** Une première passe du glossaire, assez grossière, avec des exemples et des hypothèses de
+  nommage et de chevauchement sémantique pour et entre chaque contexte. L’IA m’a ensuite aidé à bien formuler le
+  document, puis j’ai itéré avec elle en mode rubber duck : d’une part pour générer les types, d’autre part pour
+  remettre en question la cohérence des types générés par rapport au glossaire.
+- **Dire ce qu’un terme n’est pas.** Pour chaque terme : ce qu’il veut dire, ce qu’il n’est pas, et les mots des
+  services qu’il remplace. Le « n’est pas » force à séparer ce qui se ressemble : un jouet (le modèle « wooden train »)
+  n’est pas un cadeau (un train fabriqué pour un enfant), une lettre n’est pas un lot de fabrication.
+- **Un statut par service.** Le souhait est accepté par le Letter Office, le lot est terminé au Workshop 3, le colis est
+  livré par Dispatch. Chaque service reste maître de son état, et le glossaire dit quand un souhait est exaucé.
+- **Le glossaire parle du métier, pas du code.** Ni dossier, ni type : les agrégats se lisent déjà dans les
+  définitions.
+- **La cohérence se joue dans l’agrégat.** Un agrégat ne doit pas pouvoir se contredire : un cadeau retrouve son enfant
+  par sa lettre, un lot fabrique un jouet par souhait. Entre agrégats, la redite est normale : chacun est indépendant et
+  désigne les autres par leur numéro.
+- **Un domaine est un module potentiel.** Il faut voir chaque domaine comme un projet séparé. En théorie, les domaines
+  ne partagent pas de modèle : un même concept peut y être modélisé autrement, sous un autre nom, parce qu’il sert un
+  autre besoin. Ici, l’exercice demandait d’homogénéiser : le dossier commun aux trois services est un noyau partagé
+  assumé, pas la règle.
+
+### Que ferez-vous autrement lundi ?
+
+Écrire la première version à la main, avec des exemples, avant de faire appel à l’IA. Puis m’en servir comme rubber
+duck pour challenger la cohérence entre le glossaire et le modèle.
+
+Avant de reprendre un nom d’un formulaire, me demander ce qu’il désigne pour chaque service.
+
+Garder un modèle par contexte, et justifier chaque partage au lieu de le faire par défaut.
