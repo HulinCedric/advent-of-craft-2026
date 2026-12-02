@@ -1,0 +1,11 @@
+[project]
+name = "frost-golem"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["pytest>=9", "complexipy>=4"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

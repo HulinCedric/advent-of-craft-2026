@@ -1,0 +1,4 @@
+is_global = true
+
+# The Frost Golem: no analyzer speaks while you code. Only the golem counts, see golem.globalconfig.
+dotnet_analyzer_diagnostic.severity = none

@@ -1,0 +1,9 @@
+# Frost Golem (size): cognitive complexity only, reported from 1
+config:
+  validation: true
+
+complexity:
+  active: true
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 0

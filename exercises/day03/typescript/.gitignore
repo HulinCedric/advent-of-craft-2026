@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.received.*
+.idea/
+.vscode/
+.approval_tests_temp/
+
+# your game against the golem (lives, moves), kept on your machine only
+.golem

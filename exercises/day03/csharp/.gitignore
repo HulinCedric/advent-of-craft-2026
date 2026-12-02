@@ -1,0 +1,11 @@
+bin/
+obj/
+TestResults/
+*.trx
+*.user
+*.received.*
+.vs/
+.idea/
+
+# your game against the golem (lives, moves), kept on your machine only
+.golem

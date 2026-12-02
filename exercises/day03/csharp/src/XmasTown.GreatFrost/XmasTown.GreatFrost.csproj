@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    The Frost Golem reads cognitive complexity with SonarAnalyzer (rule S3776).
+    It sleeps while you code (Debug), guards the gate in Release (a method at 6 or more fails the build),
+    and Golem.cs builds with -p:GolemRules=size to read every method's score.
+  -->
+  <PropertyGroup>
+    <GolemRules Condition="'$(GolemRules)' == '' and '$(Configuration)' == 'Release'">gate</GolemRules>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <GlobalAnalyzerConfigFiles Include="..\..\config\quiet.globalconfig" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(GolemRules)' != ''">
+    <GlobalAnalyzerConfigFiles Include="..\..\config\golem.globalconfig" />
+    <AdditionalFiles Include="..\..\config\golem-$(GolemRules)\SonarLint.xml" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(GolemRules)' == 'gate'">
+    <WarningsAsErrors>$(WarningsAsErrors);S3776</WarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

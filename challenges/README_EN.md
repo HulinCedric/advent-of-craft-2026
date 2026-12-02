@@ -15,5 +15,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **00** | **[Alberon's test](day00/README_EN.md)**<br><sub>🎯 find Alberon's control center</sub> | Follow one real message through the code, and let tests be your fastest feedback loop | `Debugging` | 🔀 AI optional<br>⏱️ 15 min |
 | **01** | **[The Gift Allocator That Kept Breaking](day01/README_EN.md)**<br><sub>🎯 refactor the allocator without changing a single gift count</sub> | Trust what the code does, not its comments: pin it with a test, then break it on purpose to see the test notice | `Testing` `Refactoring` | 🔀 AI optional<br>⏱️ 22 min |
 | **02** | **[Three departments, one train](day02/README_EN.md)**<br><sub>🎯 give every concept one name</sub> | Before you reuse a name, ask what it means to each department. | `Design` | 🔀 AI optional<br>⏱️ 30 min |
+| **03** | **[The Frost Golem](day03/README_EN.md)**<br><sub>🎯 bring the Golem back to its normal size</sub> | I can predict how a refactoring will change cognitive complexity and check my prediction without changing what the code does. | `Refactoring` | ✋ Without AI<br>⏱️ 25 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>

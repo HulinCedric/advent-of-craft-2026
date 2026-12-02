@@ -1,0 +1,9 @@
+target/
+out/
+*.class
+*.received.*
+.idea/
+*.iml
+
+# your game against the golem (lives, moves), kept on your machine only
+.golem

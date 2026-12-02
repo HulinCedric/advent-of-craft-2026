@@ -15,5 +15,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **00** | **[Le test d’Alberon](day00/README.md)**<br><sub>🎯 trouver le centre de contrôle d’Alberon</sub> | Suivre un vrai message dans le code, et faire des tests votre boucle de feedback la plus rapide | `Debugging` | 🔀 IA facultative<br>⏱️ 15 min |
 | **01** | **[Le répartiteur de cadeaux qui n’arrêtait pas de casser](day01/README.md)**<br><sub>🎯 refactorez le répartiteur. Chaque enfant doit recevoir autant de cadeaux qu’avant.</sub> | Se fier à ce que fait le code, pas à ses commentaires : le figer par un test, puis le casser exprès pour voir le test réagir | `Testing` `Refactoring` | 🔀 IA facultative<br>⏱️ 22 min |
 | **02** | **[Trois services, un seul train](day02/README.md)**<br><sub>🎯 nommez chaque concept une seule fois</sub> | Avant de reprendre un nom, demandez-vous ce qu’il désigne pour chaque service. | `Design` | 🔀 IA facultative<br>⏱️ 30 min |
+| **03** | **[Le Golem de givre](day03/README.md)**<br><sub>🎯 rendre au Golem sa taille normale</sub> | Je sais estimer l'effet d'un refactoring sur la complexité cognitive et vérifier ma prédiction sans changer le comportement du code. | `Refactoring` | ✋ Sans IA<br>⏱️ 25 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>
