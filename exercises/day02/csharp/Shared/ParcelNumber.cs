@@ -1,3 +1,3 @@
-namespace ChristmasTown.Logistics;
+namespace ChristmasTown.Logistics.Shared;
 
 public sealed record ParcelNumber(string Value);

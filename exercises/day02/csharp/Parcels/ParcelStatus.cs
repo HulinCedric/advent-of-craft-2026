@@ -1,4 +1,4 @@
-namespace ChristmasTown.Logistics;
+namespace ChristmasTown.Logistics.Parcels;
 
 public enum ParcelStatus
 {
