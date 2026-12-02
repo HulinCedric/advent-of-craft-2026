@@ -5,4 +5,4 @@ public sealed record SleighLoad(
     DateOnly LoadedOn,
     Sleigh Sleigh,
     Elf LoadedBy,
-    IReadOnlyList<Parcel> Parcels);
+    IReadOnlyList<ParcelNumber> Parcels);
