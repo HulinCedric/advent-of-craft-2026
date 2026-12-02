@@ -14,6 +14,9 @@ The words every department uses for the same thing.
 
 The child who writes to Santa. Has a name, an age and an address.
 
+No form gives a child a number, so a child is only known by name, age and address. Their age changes every year:
+telling that two letters come from the same child stays an open question for Alberon.
+
 - Example: Mia, 7.
 - Not: a recipient in general. Only children write letters and receive gifts.
 - Replaces: From (LO), Recipient (D).
