@@ -43,21 +43,18 @@ public static class FrostMap
         {
             for (var dx = -1; dx <= 1; dx++)
             {
-                if (dy != 0 || dx != 0)
-                {
-                    var ny = y + dy;
-                    var nx = x + dx;
-                    if (ny >= 0 && ny < frost.Length)
-                    {
-                        if (nx >= 0 && nx < frost[ny].Length)
-                        {
-                            if (frost[ny][nx] == 'X')
-                            {
-                                cracks++;
-                            }
-                        }
-                    }
-                }
+                if (dy == 0 && dx == 0) continue;
+                
+                var ny = y + dy;
+                var nx = x + dx;
+             
+                if (ny < 0 || ny >= frost.Length) continue;
+                    
+                if (nx < 0 || nx >= frost[ny].Length) continue;
+                        
+                if (frost[ny][nx] != 'X') continue;
+                            
+                cracks++;
             }
         }
 
