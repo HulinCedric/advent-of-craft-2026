@@ -6,7 +6,9 @@ not, and which department words it replaces: LO is the Letter Office, W3 is Work
 Banned words, because each one meant different things in different departments: **Order**, **Status** alone,
 **Qty**, **From**, **Item**, **Date** alone.
 
-## People and places
+## Across the town
+
+The words every department uses for the same thing.
 
 ### Child
 
@@ -33,30 +35,17 @@ the sleigh at Dispatch.
 - Not: a role. Roles are what an elf did: read a letter, made or checked a batch, loaded a sleigh.
 - Replaces: the names behind Read by (LO), Made by and Checked by (W3), Loaded by (D).
 
-### Sender
+### Toy
 
-Who the gifts come from, as written on a parcel.
+A kind of toy, the way a child asks for it and the way a workshop builds it.
 
-- Example: Santa.
-- Not: an elf, nor the dock the parcel leaves from.
-- Replaces: Sender (D).
-
-### Dock
-
-The place in Xmas Town a parcel leaves from.
-
-- Example: Dock 6.
-- Not: the sender of the parcel.
-- Replaces: From (D).
-
-### Sleigh
-
-A sleigh that carries parcels.
-
-- Example: Sleigh 3.
-- Replaces: Sleigh (D).
+- Example: wooden train.
+- Not: one physical toy. One physical toy for one child is a gift.
+- Replaces: the toy named in Wish (LO), Item (W3), and in Content (D).
 
 ## Letter Office
+
+The Letter Office reads the children's letters and decides on their wishes.
 
 ### Letter
 
@@ -83,15 +72,9 @@ Where the Letter Office stands on a wish.
 - Not: the batch status or the parcel status.
 - Replaces: Status (LO).
 
-### Toy
-
-A kind of toy, the way a child asks for it and the way a workshop builds it.
-
-- Example: wooden train.
-- Not: one physical toy. One physical toy for one child is a gift.
-- Replaces: the toy named in Wish (LO), Item (W3), and in Content (D).
-
 ## Workshop 3
+
+Workshop 3 builds toys, in batches, for the wishes the Letter Office accepted.
 
 ### Build batch
 
@@ -121,6 +104,8 @@ Where Workshop 3 stands on a build batch.
 
 ## Dispatch
 
+Dispatch packs the gifts into parcels, loads them onto sleighs and delivers them to the children.
+
 ### Gift
 
 One toy, built for one child, to grant the wish in one letter.
@@ -139,6 +124,22 @@ its child's address.
 - Not: the sleigh load it travels in.
 - Replaces: Parcel (D). The number of gifts it holds replaces Qty (D).
 
+### Sender
+
+Who the gifts come from, as written on a parcel.
+
+- Example: Santa.
+- Not: an elf, nor the dock the parcel leaves from.
+- Replaces: Sender (D).
+
+### Dock
+
+The place in Xmas Town a parcel leaves from.
+
+- Example: Dock 6.
+- Not: the sender of the parcel.
+- Replaces: From (D).
+
 ### Parcel status
 
 Where Dispatch stands on a parcel.
@@ -155,6 +156,13 @@ The parcels an elf loads onto a sleigh on a given day.
 - Example: loaded on 24 Dec onto Sleigh 3 by Wren.
 - Not: a parcel.
 - Replaces: Slip (D). Its loading day replaces Date (D).
+
+### Sleigh
+
+A sleigh that carries parcels.
+
+- Example: Sleigh 3.
+- Replaces: Sleigh (D).
 
 ## Alberon's questions
 
