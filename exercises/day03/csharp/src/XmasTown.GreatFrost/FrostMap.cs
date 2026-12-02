@@ -43,21 +43,24 @@ public static class FrostMap
         {
             for (var dx = -1; dx <= 1; dx++)
             {
-                if (dy == 0 && dx == 0) continue;
-                
-                var ny = y + dy;
-                var nx = x + dx;
-             
-                if (ny < 0 || ny >= frost.Length) continue;
-                    
-                if (nx < 0 || nx >= frost[ny].Length) continue;
-                        
-                if (frost[ny][nx] != 'X') continue;
-                            
-                cracks++;
+                cracks += CountCrack(frost, y, x, dy, dx);
             }
         }
 
         return cracks;
+    }
+
+    private static int CountCrack(char[][] frost, int y, int x, int dy, int dx)
+    {
+        var ny = y + dy;
+        var nx = x + dx;
+             
+        if (ny < 0 || ny >= frost.Length) return 0;
+                    
+        if (nx < 0 || nx >= frost[ny].Length) return 0;
+                        
+        if (frost[ny][nx] != 'X') return 0;
+                            
+        return 1;
     }
 }
