@@ -1,0 +1,9 @@
+[package]
+name = "gift-allocation"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]
+
+[dev-dependencies]
+insta = "1.49.0"

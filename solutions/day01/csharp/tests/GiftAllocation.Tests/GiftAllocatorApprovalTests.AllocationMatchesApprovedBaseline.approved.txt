@@ -1,0 +1,9 @@
+Carol,20,false -> 1
+Alice,20,true -> 3
+Carol,12,false -> 2
+Carol,13,false -> 1
+Timmy,20,false -> 2
+Timmy,8,true -> 9
+Emma,8,true -> 5
+Emma,12,true -> 4
+TOTAL|27

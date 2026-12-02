@@ -1,0 +1,11 @@
+[project]
+name = "gift-allocation"
+version = "1.0.0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["pytest>=9", "approvaltests>=21"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
