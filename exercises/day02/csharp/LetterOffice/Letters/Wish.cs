@@ -1,4 +1,4 @@
-using ChristmasTown.Logistics.Shared;
+using ChristmasTown.Logistics.AcrossTheTown;
 
 namespace ChristmasTown.Logistics.LetterOffice.Letters;
 
