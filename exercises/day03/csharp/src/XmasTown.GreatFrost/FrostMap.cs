@@ -22,30 +22,9 @@ public static class FrostMap
                 {
                     map.Append('X');
                 }
-                else
+                if (frost[y][x] == '.')
                 {
-                    var cracks = 0;
-                    for (var dy = -1; dy <= 1; dy++)
-                    {
-                        for (var dx = -1; dx <= 1; dx++)
-                        {
-                            if (dy != 0 || dx != 0)
-                            {
-                                var ny = y + dy;
-                                var nx = x + dx;
-                                if (ny >= 0 && ny < frost.Length)
-                                {
-                                    if (nx >= 0 && nx < frost[ny].Length)
-                                    {
-                                        if (frost[ny][nx] == 'X')
-                                        {
-                                            cracks++;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    var cracks = CrackedNeighbours(frost, y, x);
                     map.Append((char)('0' + cracks));
                 }
             }
@@ -55,5 +34,33 @@ public static class FrostMap
             }
         }
         return map.ToString();
+    }
+
+    private static int CrackedNeighbours(char[][] frost, int y, int x)
+    {
+        var cracks = 0;
+        for (var dy = -1; dy <= 1; dy++)
+        {
+            for (var dx = -1; dx <= 1; dx++)
+            {
+                if (dy != 0 || dx != 0)
+                {
+                    var ny = y + dy;
+                    var nx = x + dx;
+                    if (ny >= 0 && ny < frost.Length)
+                    {
+                        if (nx >= 0 && nx < frost[ny].Length)
+                        {
+                            if (frost[ny][nx] == 'X')
+                            {
+                                cracks++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return cracks;
     }
 }
