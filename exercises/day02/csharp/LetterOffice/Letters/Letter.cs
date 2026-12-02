@@ -1,5 +1,5 @@
 using ChristmasTown.Logistics.Shared;
 
-namespace ChristmasTown.Logistics.Letters;
+namespace ChristmasTown.Logistics.LetterOffice.Letters;
 
 public sealed record Letter(LetterNumber Number, DateOnly ReceivedOn, Elf ReadBy, Child Child, Wish Wish);

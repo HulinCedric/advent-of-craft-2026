@@ -1,6 +1,6 @@
 using ChristmasTown.Logistics.Shared;
 
-namespace ChristmasTown.Logistics.SleighLoads;
+namespace ChristmasTown.Logistics.Dispatch.SleighLoads;
 
 public sealed record SleighLoad(
     SleighLoadNumber Number,

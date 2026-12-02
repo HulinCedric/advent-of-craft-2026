@@ -1,6 +1,6 @@
 using ChristmasTown.Logistics.Shared;
 
-namespace ChristmasTown.Logistics.BuildBatches;
+namespace ChristmasTown.Logistics.Workshop.BuildBatches;
 
 public sealed record BuildBatch(
     BuildBatchNumber Number,
