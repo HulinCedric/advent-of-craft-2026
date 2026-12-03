@@ -108,9 +108,16 @@ de leur ordre dès qu’on en ajoute.
 - **La table en C#.** J’ai ajouté cette alternative à côté de ma suite : un `[Theory]` avec une ligne `[InlineData]`
   par cas, et la phrase de la règle reprise dans le `because` de FluentAssertions. Pour simplifier les tests
   combinatoires, c’est très puissant, et ça reste expressif, sans la maintenance de plein de tests qui doivent éviter de
-  se chevaucher : ni builder, ni DSL, un cas de plus n’est qu’une ligne de plus. Franchement, ça peut largement
+  se chevaucher : ni builder, ni DSL, un cas de plus n’est qu’une ligne de plus. Franchement, ici, ça peut largement
   remplacer ma suite plus complexe. Seule condition : garder les frontières, 13 ans et 10 ans pile, que la table de
   départ ne testait pas. Avec elles, la table fait échouer à elle seule les quinze mutations que j’ai introduites.
+- **Le revers de la table.** Un autre crafter a apprécié de lire la règle dans le message d’échec, mais en a pointé la
+  limite à long terme : quand les propriétés de l’objet changent, toute la table doit se redessiner, ce qui devient
+  pénible sur du code de production avec des objets d’une quinzaine de propriétés. Bien vu. Pour du combinatoire, il
+  arrive qu’on spécifie sous forme de tableau, donc la table s’y prête bien ; mais elle fait un peu bloater quand on veut
+  bouger les choses. Écrire chaque combinaison de comportements dans un test isolé, sans chevauchement, est plus
+  fastidieux et probablement moins lisible qu’un tableau, mais plus facilement évolutif. Les deux approches sont côte à
+  côte sur ma branche du jour 01 ; il y en a sûrement d’autres.
 
 ### Que ferez-vous autrement lundi ?
 
@@ -124,9 +131,10 @@ moment-là.
 
 Casser le code exprès avant de faire confiance à une suite de tests.
 
-Quand des règles se combinent, partir d’une table de cas paramétrés plutôt que d’une série de tests séparés : elle
-montre toutes les règles d’un coup d’œil et coûte moins à maintenir. Y mettre les frontières de chaque règle, des deux
-côtés.
+Quand des règles se combinent sur peu de données, surtout si le métier les spécifie déjà en tableau, partir d’une table
+de cas paramétrés : elle montre toutes les règles d’un coup d’œil. Y mettre les frontières de chaque règle, des deux
+côtés. Quand l’objet a beaucoup de propriétés ou que les règles bougent souvent, préférer des tests isolés, sans
+chevauchement : plus longs à écrire, mais plus faciles à faire évoluer.
 
 ## Jour 02 : Trois services, un seul train
 
