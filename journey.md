@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2]
+done: [0, 1, 2, 3]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -156,3 +156,43 @@ duck pour challenger la cohérence entre le glossaire et le modèle.
 Avant de reprendre un nom d’un formulaire, me demander ce qu’il désigne pour chaque service.
 
 Garder un modèle par contexte, et justifier chaque partage au lieu de le faire par défaut.
+
+## Jour 03 : Le Golem de givre
+
+_Je sais estimer l’effet d’un refactoring sur la complexité cognitive et vérifier ma prédiction sans changer le
+comportement du code_
+
+### Qu’est-ce qui vous a surpris ?
+
+La gamification. Ça donne envie de rejouer plein de fois.
+
+Pour ma première partie, j’ai réussi en 4 coups, sans perdre de vie, et mon premier coup a fait le plus de dégâts :
+extraire `CrackedNeighbours` a fait passer le Golem de 51 à 35. Je l’avais annoncé à 34 : une seule erreur d’un point,
+puis trois prédictions parfaites.
+
+Pourtant, après ce premier coup, `CrackedNeighbours` pesait encore 24 : extraire une méthode ne suffit pas, la
+complexité peut simplement déménager avec elle.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Prédire avant de jouer.** Sans métrique dans l’IDE, je compte moi-même, j’annonce un chiffre, puis le simulateur
+  vérifie. L’écart du premier coup m’a calibré pour les suivants.
+- **L’imbrication se paie.** Chaque niveau d’imbrication alourdit ce qu’il contient. Inverser un `if` pour réduire
+  l’imbrication a retiré 6 points ; extraire la partie la plus profonde dans `CountCrack`, une méthode qui porte un nom,
+  en a retiré 10.
+- **Refactorer sans changer le comportement.** Les refactorings de l’IDE (extraire une méthode, inverser un `if`)
+  changent la structure sans toucher à la carte : les tests sont restés verts à chaque coup.
+- **Le même exercice dans toutes les stacks.** Dans la discussion, un des auteurs proposait un défi en plus : battre le
+  Golem dans toutes les stacks. Refaire le même exercice permet de voir les subtilités entre langages, et lesquels se
+  prêtent le mieux à ce genre d’algorithme. J’imagine que certains expriment ces parties avec moins de boilerplate et
+  moins de branches, et il serait intéressant de voir le résultat de personnes qui maîtrisent bien chaque langage. Comme
+  les stacks s’inspirent les unes des autres, ça donne aussi des idées en revenant sur la sienne.
+
+### Que ferez-vous autrement lundi ?
+
+Avant un refactoring, estimer son effet sur la complexité, puis vérifier, au lieu de me fier à l’impression que le
+code est plus simple.
+
+Attaquer d’abord l’imbrication la plus profonde : c’est là qu’un découpage retire vraiment de la complexité.
+
+Regarder comment d’autres langages expriment le même algorithme, pour enrichir ma façon d’écrire le mien.
