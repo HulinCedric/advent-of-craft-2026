@@ -5,7 +5,6 @@ namespace ChristmasTown.Gifts.Tests;
 public class GiftAllocatorTableShould
 {
     [Theory]
-    //          name     age  nice   gifts  rule
     [InlineData("Carol", 13, false,  1, "an older child off the nice list gets a single gift")]
     [InlineData("Carol", 13, true,   3, "a child on the nice list gets two more gifts")]
     [InlineData("Carol", 12, false,  2, "a young child gets a safety toy")]
