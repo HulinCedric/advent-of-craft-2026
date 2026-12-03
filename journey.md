@@ -99,6 +99,12 @@ de leur ordre dès qu’on en ajoute.
   mélangés. J’ai gardé les `int` : c’est assumé à cette échelle.
 - **Des tests qui se lisent.** FluentAssertions, un `ChildBuilder` et un petit DSL dans le vocabulaire du brief
   (`ALittleChild().OnTheNiceList().WhoIsTheMayorsKid()`), avec des résultats attendus littéraux, jamais calculés.
+- **Une table pour lire les règles d’un coup d’œil.** Un autre crafter a complété le golden master, puis couvert chaque
+  branche avec un test paramétré : une ligne par cas, avec le prénom, l’âge, la liste des enfants sages, le nombre de
+  cadeaux attendu et une phrase qui décrit la règle. Son refactoring s’est limité à introduire des variables et à
+  supprimer les commentaires. Super idée : la table se lit comme la spécification. Comme le soulignait un des auteurs,
+  déplacer la compréhension des commentaires qui mentent vers une suite de tests et des variables explicites est déjà un
+  énorme pas pour comprendre du legacy : les tests deviennent une documentation exécutable.
 
 ### Que ferez-vous autrement lundi ?
 
@@ -111,6 +117,9 @@ Garder le redesign pour la première vraie évolution : le filet de tests est en
 moment-là.
 
 Casser le code exprès avant de faire confiance à une suite de tests.
+
+Quand des règles se combinent, essayer une table de cas paramétrés : elle montre toutes les règles d’un coup d’œil, là
+où des tests séparés les dispersent.
 
 ## Jour 02 : Trois services, un seul train
 
