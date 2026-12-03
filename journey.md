@@ -105,6 +105,12 @@ de leur ordre dès qu’on en ajoute.
   supprimer les commentaires. Super idée : la table se lit comme la spécification. Comme le soulignait un des auteurs,
   déplacer la compréhension des commentaires qui mentent vers une suite de tests et des variables explicites est déjà un
   énorme pas pour comprendre du legacy : les tests deviennent une documentation exécutable.
+- **La table en C#.** J’ai ajouté cette alternative à côté de ma suite : un `[Theory]` avec une ligne `[InlineData]`
+  par cas, et la phrase de la règle reprise dans le `because` de FluentAssertions. Pour simplifier les tests
+  combinatoires, c’est très puissant, et ça reste expressif, sans la maintenance de plein de tests qui doivent éviter de
+  se chevaucher : ni builder, ni DSL, un cas de plus n’est qu’une ligne de plus. Franchement, ça peut largement
+  remplacer ma suite plus complexe. Seule condition : garder les frontières, 13 ans et 10 ans pile, que la table de
+  départ ne testait pas. Avec elles, la table fait échouer à elle seule les quinze mutations que j’ai introduites.
 
 ### Que ferez-vous autrement lundi ?
 
@@ -118,8 +124,9 @@ moment-là.
 
 Casser le code exprès avant de faire confiance à une suite de tests.
 
-Quand des règles se combinent, essayer une table de cas paramétrés : elle montre toutes les règles d’un coup d’œil, là
-où des tests séparés les dispersent.
+Quand des règles se combinent, partir d’une table de cas paramétrés plutôt que d’une série de tests séparés : elle
+montre toutes les règles d’un coup d’œil et coûte moins à maintenir. Y mettre les frontières de chaque règle, des deux
+côtés.
 
 ## Jour 02 : Trois services, un seul train
 
