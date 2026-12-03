@@ -1,10 +1,9 @@
 namespace ChristmasTown.Gifts;
 
-public sealed class SafetyToy
+public sealed class SafetyToy : IGiftRule
 {
     private const int AgeLimit = 13;
     private const int ExtraGifts = 1;
-    private const int NoGift = 0;
 
-    public int For(Child child) => child.Age < AgeLimit ? ExtraGifts : NoGift;
+    public int ApplyTo(int gifts, Child child) => child.Age < AgeLimit ? gifts + ExtraGifts : gifts;
 }

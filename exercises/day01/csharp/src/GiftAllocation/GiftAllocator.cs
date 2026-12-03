@@ -2,15 +2,19 @@ namespace ChristmasTown.Gifts;
 
 public class GiftAllocator
 {
-    private const int BaseGift = 1;
+    private const int NoGift = 0;
 
     // The mayor's office reads this total for its annual report.
     private static readonly AnnualReport MayorsAnnualReport = new();
 
-    private readonly NiceListBonus _niceListBonus = new();
-    private readonly SafetyToy _safetyToy = new();
-    private readonly MayorsKidDouble _mayorsKidDouble = new();
-    private readonly HolidaySeasonBonus _holidaySeasonBonus = new();
+    private static readonly IGiftRule[] GiftRulesInOrder =
+    [
+        new BaseGift(),
+        new NiceListBonus(),
+        new SafetyToy(),
+        new MayorsKidDouble(),
+        new HolidaySeasonBonus()
+    ];
 
     private readonly AnnualReport _annualReport;
 
@@ -24,9 +28,7 @@ public class GiftAllocator
 
     private int Allocate(Child child)
     {
-        var gifts = (BaseGift + _niceListBonus.For(child) + _safetyToy.For(child))
-                    * _mayorsKidDouble.FactorFor(child)
-                    + _holidaySeasonBonus.For(child);
+        var gifts = GiftRulesInOrder.Aggregate(NoGift, (giftsSoFar, rule) => rule.ApplyTo(giftsSoFar, child));
 
         _annualReport.Record(gifts);
         return gifts;
