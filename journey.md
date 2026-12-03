@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3]
+done: [0, 1, 2, 3, 4]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -220,3 +220,31 @@ code est plus simple.
 Attaquer d’abord l’imbrication la plus profonde : c’est là qu’un découpage retire vraiment de la complexité.
 
 Regarder comment d’autres langages expriment le même algorithme, pour enrichir ma façon d’écrire le mien.
+
+## Jour 04 : Mesurer l’impact d’un appel distant sur l’application de surveillance du réseau d’eau
+
+_Mesurer la performance actuelle, puis l’améliorer sans casser le comportement_
+
+### Qu’est-ce qui vous a surpris ?
+
+Super exercice ! Et l’ampleur du gain : à 1 000 stations, le rapport est passé de près de 2,5 secondes à 6
+millisecondes.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Mesurer avant de changer.** J’ai relevé la référence à 10, 100 et 1 000 stations avant de toucher au code : la
+  durée médiane et les compteurs d’appels au repository. Sans ces chiffres, je n’aurais rien eu à comparer.
+- **Un appel distant par station, c’est du N+1.** Le rapport demandait la dernière mesure de chaque station, une par
+  une. Il fait maintenant un seul appel groupé pour toutes les stations, puis une jointure avec les stations, qui garde
+  une station sans mesure.
+- **De O(n) à O(1) appels distants.** Avant, chaque station coûtait un aller-retour d’environ 2,5 ms : dix fois plus de
+  stations, dix fois plus de temps. Après, il y a deux appels quel que soit le nombre de stations, et le temps reste
+  presque plat (5,04, 5,12 puis 6,02 ms). Le lot transporte toujours n mesures, mais ce traitement en mémoire pèse peu
+  face à la latence d’un aller-retour. On peut scaler maintenant !
+
+### Que ferez-vous autrement lundi ?
+
+Mesurer avant d’optimiser, et garder les chiffres d’avant pour montrer le gain.
+
+Chercher les appels distants dans les boucles : un appel par élément ne se voit pas sur 10 éléments, mais coûte cher
+sur 1 000.
