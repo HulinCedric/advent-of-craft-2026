@@ -33,8 +33,22 @@ class WorkshopQuotaTest {
                 )
             )
         )
-
     }
 
-    // TODO: scenario - adjustments of the same workshop are added up, returns (negative units) included: Train Shop 30, Kite Shop 60, Train Shop 30, Kite Shop -25 -> Kite Shop
+    @Test
+    fun `adjustments of the same workshop are added up, returns included`() {
+        assertEquals(
+            expected = listOf(
+                "Kite Shop"
+            ),
+            actual = workshopsUnderQuota(
+                listOf(
+                    adj("Train Shop", 30),
+                    adj("Kite Shop", 60),
+                    adj("Train Shop", 30),
+                    adj("Kite Shop", -25)
+                )
+            )
+        )
+    }
 }
