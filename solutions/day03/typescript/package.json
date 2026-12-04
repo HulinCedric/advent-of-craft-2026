@@ -1,0 +1,18 @@
+{
+  "name": "frost-golem",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "gate": "eslint src"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "eslint": "^9.39.5",
+    "eslint-plugin-sonarjs": "1.0.4",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

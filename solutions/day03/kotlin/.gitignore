@@ -1,0 +1,12 @@
+build/
+.gradle/
+.kotlin/
+out/
+*.class
+*.received.*
+.idea/
+*.iml
+.approval_tests_temp/
+
+# your game against the golem (lives, moves), kept on your machine only
+.golem

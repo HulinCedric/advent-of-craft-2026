@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.complexipy_cache/
+dist/
+*.received.*
+.idea/
+
+# your game against the golem (lives, moves), kept on your machine only
+.golem

@@ -1,0 +1,4 @@
+is_global = true
+
+# The Frost Golem: cognitive complexity (S3776), in Release (the gate) and for Golem.cs (the size) only
+dotnet_diagnostic.S3776.severity = warning

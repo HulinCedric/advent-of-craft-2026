@@ -1,0 +1,9 @@
+# Frost Golem (gate): cognitive complexity only, reported from 6
+config:
+  validation: true
+
+complexity:
+  active: true
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 5
