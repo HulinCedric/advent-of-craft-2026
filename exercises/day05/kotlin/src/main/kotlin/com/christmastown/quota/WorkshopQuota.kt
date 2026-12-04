@@ -1,10 +1,18 @@
 package com.christmastown.quota
 
-fun workshopsUnderQuota(adjustments: List<Adjustment>): List<String> {
-    return adjustments
-        .groupBy { adjustment -> adjustment.workshop }
-        .mapValues { (_, adjustments) -> adjustments.sumOf { it.units } }
-        .filter { (_, total) -> total < 50 }
-        .map { (workshop, _) -> workshop }
+private const val QUOTA = 50
+
+fun workshopsUnderQuota(adjustments: List<Adjustment>): List<String> =
+    adjustments
+        .totalUnitsByWorkshop()
+        .filterValues { it.isUnderQuota() }
+        .workshops
         .sorted()
-}
+
+private fun List<Adjustment>.totalUnitsByWorkshop(): Map<String, Int> =
+    groupBy { it.workshop }
+        .mapValues { (_, adjustments) -> adjustments.sumOf { it.units } }
+
+private fun Int.isUnderQuota() = this < QUOTA
+
+private val Map<String, Int>.workshops: Set<String> get() = keys
