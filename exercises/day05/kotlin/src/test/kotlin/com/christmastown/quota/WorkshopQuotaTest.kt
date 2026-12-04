@@ -1,7 +1,8 @@
 package com.christmastown.quota
 
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldContainExactly
 import kotlin.test.Test
-import kotlin.test.assertEquals
 
 class WorkshopQuotaTest {
 
@@ -9,46 +10,40 @@ class WorkshopQuotaTest {
 
     @Test
     fun aWorkshopThatProducedLessThanFiftyUnitsIsUnderQuota() {
-        assertEquals(listOf("Doll Shop"), workshopsUnderQuota(listOf(adj("Doll Shop", 30))))
+        workshopsUnderQuota(listOf(adj("Doll Shop", 30))) shouldContainExactly listOf("Doll Shop")
     }
 
     @Test
     fun aWorkshopThatProducedFiftyUnitsIsNotUnderQuota() {
-        assertEquals(emptyList(), workshopsUnderQuota(listOf(adj("Doll Shop", 50))))
+        workshopsUnderQuota(listOf(adj("Doll Shop", 50))).shouldBeEmpty()
     }
 
     @Test
     fun `workshops under quota come out sorted by name`() {
-        assertEquals(
-            expected = listOf(
-                "Doll Shop",
-                "Kite Shop",
-                "Train Shop"
-            ),
-            actual = workshopsUnderQuota(
-                listOf(
-                    adj("Train Shop", 10),
-                    adj("Doll Shop", 20),
-                    adj("Kite Shop", 30)
-                )
+        workshopsUnderQuota(
+            listOf(
+                adj("Train Shop", 10),
+                adj("Doll Shop", 20),
+                adj("Kite Shop", 30)
             )
+        ).shouldContainExactly(
+            "Doll Shop",
+            "Kite Shop",
+            "Train Shop"
         )
     }
 
     @Test
     fun `adjustments of the same workshop are added up, returns included`() {
-        assertEquals(
-            expected = listOf(
-                "Kite Shop"
-            ),
-            actual = workshopsUnderQuota(
-                listOf(
-                    adj("Train Shop", 30),
-                    adj("Kite Shop", 60),
-                    adj("Train Shop", 30),
-                    adj("Kite Shop", -25)
-                )
+        workshopsUnderQuota(
+            listOf(
+                adj("Train Shop", 30),
+                adj("Kite Shop", 60),
+                adj("Train Shop", 30),
+                adj("Kite Shop", -25)
             )
+        ).shouldContainExactly(
+            "Kite Shop"
         )
     }
 }
