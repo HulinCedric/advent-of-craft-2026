@@ -1,18 +1,18 @@
-using ApprovalTests;
-using ApprovalTests.Reporters;
-
 namespace ChristmasTown.Gifts.Tests;
 
-[UseReporter(typeof(DiffReporter))]
 public class GiftAllocatorApprovalTests
 {
     [Fact]
-    public void AllocationMatchesApprovedBaseline()
+    public async Task AllocationMatchesApprovedBaseline()
     {
         var allocator = new GiftAllocator();
 
-        var report = ""; // TODO: what must this show before you'd trust it with Christmas?
-
-        Approvals.Verify(report);
+        await Combination()
+            .Verify(
+                (childName, age, nice)
+                    => $"{allocator.Allocate(childName, age, nice)} | Total: {GiftAllocator.TotalGifts}",
+                ["Carol", "Alice", "Bob", "Timmy"],
+                [9, 10, 11, 12, 13, 14, 20],
+                [false, true]);
     }
 }
