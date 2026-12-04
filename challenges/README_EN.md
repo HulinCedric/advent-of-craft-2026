@@ -17,5 +17,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **02** | **[Three departments, one train](day02/README_EN.md)**<br><sub>🎯 give every concept one name</sub> | Before you reuse a name, ask what it means to each department. | `Design` | 🔀 AI optional<br>⏱️ 30 min |
 | **03** | **[The Frost Golem](day03/README_EN.md)**<br><sub>🎯 bring the Golem back to its normal size</sub> | I can predict how a refactoring will change cognitive complexity and check my prediction without changing what the code does. | `Refactoring` | ✋ Without AI<br>⏱️ 25 min |
 | **04** | **[Measure the impact of a remote call on water network monitoring](day04/README_EN.md)**<br><sub>🎯 measure the report’s performance</sub> | Compare duration and call counts before and after a change, and check that the report still gives the same values. | `Green IT` `Refactoring` | 🔀 AI optional<br>⏱️ 30 min |
+| **05** | **[Learn and use a new stack](day05/README_EN.md)**<br><sub>🎯 try a stack test first</sub> | I can use a test I understand to write my next one in a language I’m still learning. | `Design` `Refactoring` | 🔀 AI optional<br>⏱️ 20 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>
