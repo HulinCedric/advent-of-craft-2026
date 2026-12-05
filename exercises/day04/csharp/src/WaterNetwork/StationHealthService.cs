@@ -7,13 +7,8 @@ public sealed class StationHealthService(IStationRepository repository)
         var stations = repository.GetAll();
         var measurements = repository.GetLatestMeasurements(stations.Select(s => s.Id).ToList());
 
-        return (from station in stations
-            join measurement in measurements on station.Id equals measurement.Key into stationMeasurements
-            from measurement in stationMeasurements.DefaultIfEmpty()
-            let latest = measurement.Value
-            select new StationHealth(
-                station.Name,
-                latest?.Pressure ?? 0,
-                latest?.RecordedAt)).ToList();
+        return stations
+            .Select(station => StationHealth.From(station, measurements.GetValueOrDefault(station.Id)))
+            .ToList();
     }
 }
