@@ -1,4 +1,7 @@
 using FluentAssertions;
+using static Water.Tests.Builders.ElfBuilder;
+
+namespace Water.Tests;
 
 public class RationCalculatorTests
 {
@@ -7,16 +10,16 @@ public class RationCalculatorTests
     [Fact]
     public void A_day_shift_elf_gets_3_litres()
     {
-        var pip = new Elf("Pip", "Toy Assembly", Role.Craftsperson, Shift.Day);
+        var elf = AnElf().OnADayShift().Build();
 
-        RationCalculator.DailyRationLitres(pip, ToyAssembly, 1800).Should().Be(3.0m);
+        RationCalculator.DailyRationLitres(elf, ToyAssembly, 1800).Should().Be(3.0m);
     }
 
     [Fact]
     public void A_night_shift_elf_gets_4_5_litres()
     {
-        var pip = new Elf("Pip", "Toy Assembly", Role.Craftsperson, Shift.Night);
+        var elf = AnElf().OnANightShift().Build();
 
-        RationCalculator.DailyRationLitres(pip, ToyAssembly, 1800).Should().Be(4.5m);
+        RationCalculator.DailyRationLitres(elf, ToyAssembly, 1800).Should().Be(4.5m);
     }
 }
