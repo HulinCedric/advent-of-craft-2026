@@ -5,19 +5,10 @@ public sealed class StationHealthService(IStationRepository repository)
     public IReadOnlyList<StationHealth> GetHealthReport()
     {
         var stations = repository.GetAll();
-        var result = new List<StationHealth>();
+        var measurements = repository.GetLatestMeasurements(stations.Select(s => s.Id).ToList());
 
-        foreach (var station in stations)
-        {
-            var latest = repository.GetLatestMeasurement(station.Id);
-
-            result.Add(new StationHealth(
-                station.Name,
-                latest?.Pressure ?? 0,
-                latest?.RecordedAt));
-        }
-
-        return result;
+        return stations
+            .Select(station => StationHealth.From(station, measurements.GetValueOrDefault(station.Id)))
+            .ToList();
     }
 }
-
