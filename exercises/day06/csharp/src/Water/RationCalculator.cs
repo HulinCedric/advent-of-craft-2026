@@ -11,7 +11,8 @@ public static class RationCalculator
 
         if (IsExemptFromTheReduction(workshop) || !tank.IsLow) return normalRation;
 
-        return NeverBelowTheMedicalMinimum(tank.ReduceInProportion(normalRation));
+        var reducedRation = tank.ReduceInProportion(normalRation);
+        return NeverBelowTheMedicalMinimum(reducedRation);
     }
 
     private static bool IsExemptFromTheReduction(Workshop workshop)
