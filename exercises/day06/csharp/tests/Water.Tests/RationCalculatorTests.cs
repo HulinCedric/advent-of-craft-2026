@@ -21,6 +21,10 @@ public class RationCalculatorTests
     public void Nobody_is_reduced_while_the_stock_is_at_30_percent_of_the_tank()
         => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(600)).Should().Be(3.0m);
 
+    [Fact]
+    public void A_night_shift_ration_is_reduced_with_its_night_bonus_under_30_percent_of_the_tank()
+        => WaterRationFor(AnElf().OnTheNightShift(), ToyAssembly().WithAStockOf(400)).Should().Be(3.0m);
+
     private static decimal WaterRationFor(ElfBuilder elf) => WaterRationFor(elf, ToyAssembly());
 
     private static decimal WaterRationFor(ElfBuilder elf, WorkshopBuilder workshop)
