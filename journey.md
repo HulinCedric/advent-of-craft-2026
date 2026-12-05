@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4]
+done: [0, 1, 2, 3, 4, 5]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -248,3 +248,42 @@ Mesurer avant d’optimiser, et garder les chiffres d’avant pour montrer le ga
 
 Chercher les appels distants dans les boucles : un appel par élément ne se voit pas sur 10 éléments, mais coûte cher
 sur 1 000.
+
+## Jour 05 : Apprenez à utiliser une nouvelle stack
+
+_Découvrir une stack inconnue avec un tuteur IA, faire évoluer le code un test à la fois, puis dire ce qui plaît
+chez elle_
+
+### Qu’est-ce qui vous a surpris ?
+
+Le tuteur. J’ai fait l’exercice en Kotlin, une première pour moi, avec le skill `stack-tutor` du jour dans une session
+Claude Code intégrée à IntelliJ. J’ai vraiment apprécié : il m’a aidé à comprendre, à apprendre et à expérimenter, sans
+jamais écrire le code à ma place. Même quand je lui demandais un nom de test, il me renvoyait la question avec un
+exemple sur un autre sujet.
+
+Prédire avant chaque lancement, puis lire le `expected: <…> but was: <…>`, m’a fait comprendre le piège : le bilan de
+départ jugeait chaque ajustement séparément, au lieu du total de l’atelier. Un atelier qui livre en plusieurs fois
+(30 + 30) ou qui a le moindre retour, toujours négatif, se retrouvait sous le quota, et les deux tests de départ, avec
+un seul ajustement par atelier, ne pouvaient pas le voir.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Tests.** C’est clair, et j’adore nommer un test avec une vraie phrase entre backticks. FluentAssertions me
+  manquait, alors j’ai remplacé les `assertEquals` par Kotest : `result shouldContainExactly listOf("Kite Shop")`.
+- **Collections.** La notation pipeline est très sympa. J’adore ce style fonctionnel, immutabilité comprise : on
+  comprend en une ligne. `groupBy` renvoie directement une `Map`, `sumOf` additionne, et la déstructuration
+  `(workshop, total)` remplace les `.key` et `.value`.
+- **Ce qui me manque.** Le déclic pour découper proprement, avec des fonctions ou des propriétés d’extension, pour que
+  le code soit très clair et lisible. Je n’ai pas encore vu assez d’exemples. En voyant comment un développeur Kotlin
+  découperait le bilan, la fonction publique s’est mise à se lire comme la règle d’Alberon : totaliser par atelier,
+  garder ceux sous le quota, prendre les ateliers, trier.
+- **Kotlin pour modéliser.** En réponse à mon message, on m’a fait remarquer que Kotlin est super pour bien modéliser
+  les concepts.
+
+### Que ferez-vous autrement lundi ?
+
+Pour apprendre une nouvelle stack, prendre un tuteur qui explique et qui questionne, plutôt qu’un assistant qui écrit
+le code : prédire, lancer, lire la sortie, puis taper moi-même.
+
+Regarder des exemples de code idiomatique pour me faire l’œil au découpage, et donner un nom métier à chaque étape
+d’un pipeline.
