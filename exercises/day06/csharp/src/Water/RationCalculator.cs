@@ -9,12 +9,14 @@ public static class RationCalculator
     {
         var ration = ShiftRationFor(elf);
 
+        if (workshop.Kind is WorkshopKind.Forge) return ration;
+        
         var lowStockLitres = workshop.CapacityLitres * LowStockShareOfTank;
 
         if (stockLitres >= lowStockLitres) return ration;
 
         var reducedRation = ration * stockLitres / lowStockLitres;
-
+        
         return ApplyMedicalRecommendation(reducedRation);
     }
 

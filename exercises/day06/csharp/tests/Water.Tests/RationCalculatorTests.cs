@@ -26,8 +26,12 @@ public class RationCalculatorTests
         => WaterRationFor(AnElf().OnTheNightShift(), ToyAssembly().WithAStockOf(400)).Should().Be(3.0m);
 
     [Fact]
-    public void An_elf_never_gets_less_than_1_5_litres() =>
-        WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(60)).Should().Be(1.5m);
+    public void An_elf_never_gets_less_than_1_5_litres()
+        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(60)).Should().Be(1.5m);
+
+    [Fact]
+    public void A_forge_elf_is_never_reduced()
+        => WaterRationFor(AnElf().OnTheDayShift(), TheForge().WithAStockOf(100)).Should().Be(3.0m);
 
     private static decimal WaterRationFor(ElfBuilder elf) => WaterRationFor(elf, ToyAssembly());
 
