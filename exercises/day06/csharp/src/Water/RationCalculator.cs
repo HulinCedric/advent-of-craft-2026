@@ -1,14 +1,17 @@
 public static class RationCalculator
 {
     private const decimal LitresPerShift = 3.0m;
+    private const decimal LowStockShareOfTank = 0.3m;
 
     public static decimal DailyRationLitres(Elf elf, Workshop workshop, int stockLitres)
     {
         var ration = ShiftRationFor(elf);
 
-        if (stockLitres >= workshop.CapacityLitres * 0.3m) return ration;
+        var lowStockLitres = workshop.CapacityLitres * LowStockShareOfTank;
 
-        return ration * stockLitres / (workshop.CapacityLitres * 0.3m);
+        if (stockLitres >= lowStockLitres) return ration;
+
+        return ration * stockLitres / lowStockLitres;
     }
 
     private static decimal ShiftRationFor(Elf elf)
