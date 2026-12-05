@@ -30,6 +30,10 @@ public class RationCalculatorTests
         => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(60)).Should().Be(1.5m);
 
     [Fact]
+    public void An_elf_still_gets_1_5_litres_from_an_empty_tank()
+        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAnEmptyTank()).Should().Be(1.5m);
+
+    [Fact]
     public void A_forge_elf_is_never_reduced()
         => WaterRationFor(AnElf().OnTheDayShift(), TheForge().WithAStockOf(100)).Should().Be(3.0m);
 
