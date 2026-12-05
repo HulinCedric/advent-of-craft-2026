@@ -9,7 +9,7 @@ public static class RationCalculator
     {
         var normalRation = NormalRationFor(elf);
 
-        if (workshop.Kind is WorkshopKind.Forge) return normalRation;
+        if (IsExemptFromTheReduction(workshop)) return normalRation;
 
         var lowStockLitres = workshop.CapacityLitres * LowStockShareOfTank;
         if (stockLitres >= lowStockLitres) return normalRation;
@@ -18,6 +18,9 @@ public static class RationCalculator
 
         return NeverBelowTheMedicalMinimum(reducedRation);
     }
+
+    private static bool IsExemptFromTheReduction(Workshop workshop)
+        => workshop.Kind is WorkshopKind.Forge;
 
     private static decimal NeverBelowTheMedicalMinimum(decimal ration)
         => Math.Max(MedicalMinimumLitres, ration);
