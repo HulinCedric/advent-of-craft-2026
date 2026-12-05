@@ -13,8 +13,12 @@ public class RationCalculatorTests
     [Fact]
     public void A_night_shift_elf_gets_4_5_litres() => WaterRationFor(AnElf().OnANightShift()).Should().Be(4.5m);
 
+    [Fact]
+    public void A_day_shift_ration_is_reduced_in_proportion_under_30_percent_of_the_tank()
+        => WaterRationFor(AnElf().OnADayShift(), ToyAssembly().WithAStockOf(400)).Should().Be(2.0m);
+
     private static decimal WaterRationFor(ElfBuilder elf) => WaterRationFor(elf, ToyAssembly());
 
-    private static decimal WaterRationFor(ElfBuilder elf, WorkshopBuilder workshop) =>
-        RationCalculator.DailyRationLitres(elf.Build(), workshop.Build(), workshop.Stock);
+    private static decimal WaterRationFor(ElfBuilder elf, WorkshopBuilder workshop)
+        => RationCalculator.DailyRationLitres(elf.Build(), workshop.Build(), workshop.Stock);
 }
