@@ -6,13 +6,13 @@ public class ElfBuilder
 
     public static ElfBuilder AnElf() => new();
 
-    public ElfBuilder OnADayShift()
+    public ElfBuilder OnTheDayShift()
     {
         _shift = Shift.Day;
         return this;
     }
 
-    public ElfBuilder OnANightShift()
+    public ElfBuilder OnTheNightShift()
     {
         _shift = Shift.Night;
         return this;

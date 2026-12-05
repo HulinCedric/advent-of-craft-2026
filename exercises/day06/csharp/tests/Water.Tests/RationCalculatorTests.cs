@@ -8,14 +8,14 @@ namespace Water.Tests;
 public class RationCalculatorTests
 {
     [Fact]
-    public void A_day_shift_elf_gets_3_litres() => WaterRationFor(AnElf().OnADayShift()).Should().Be(3.0m);
+    public void A_day_shift_elf_gets_3_litres() => WaterRationFor(AnElf().OnTheDayShift()).Should().Be(3.0m);
 
     [Fact]
-    public void A_night_shift_elf_gets_4_5_litres() => WaterRationFor(AnElf().OnANightShift()).Should().Be(4.5m);
+    public void A_night_shift_elf_gets_4_5_litres() => WaterRationFor(AnElf().OnTheNightShift()).Should().Be(4.5m);
 
     [Fact]
     public void A_day_shift_ration_is_reduced_in_proportion_under_30_percent_of_the_tank()
-        => WaterRationFor(AnElf().OnADayShift(), ToyAssembly().WithAStockOf(400)).Should().Be(2.0m);
+        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(400)).Should().Be(2.0m);
 
     private static decimal WaterRationFor(ElfBuilder elf) => WaterRationFor(elf, ToyAssembly());
 
