@@ -1,7 +1,6 @@
 public static class RationCalculator
 {
     private const decimal LitresPerShift = 3.0m;
-    private const decimal LowStockShareOfTank = 0.3m;
     private const decimal NightBonus = 0.5m;
     private const decimal MedicalMinimumLitres = 1.5m;
 
@@ -11,10 +10,10 @@ public static class RationCalculator
 
         if (IsExemptFromTheReduction(workshop)) return normalRation;
 
-        var lowStockLitres = workshop.CapacityLitres * LowStockShareOfTank;
-        if (stockLitres >= lowStockLitres) return normalRation;
+        var tank = new Tank(workshop.CapacityLitres, stockLitres);
+        if (!tank.IsLow) return normalRation;
 
-        var reducedRation = normalRation * stockLitres / lowStockLitres;
+        var reducedRation = normalRation * tank.StockLitres / tank.ReductionThresholdLitres;
 
         return NeverBelowTheMedicalMinimum(reducedRation);
     }
