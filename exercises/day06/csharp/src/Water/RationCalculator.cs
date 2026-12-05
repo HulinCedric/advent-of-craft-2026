@@ -2,7 +2,7 @@ public static class RationCalculator
 {
     private const decimal LitresPerShift = 3.0m;
     private const decimal LowStockShareOfTank = 0.3m;
-    private const decimal NightShiftBonus = 1.5m;
+    private const decimal NightBonus = 0.5m;
     private const decimal MinimumRationLitres = 1.5m;
 
     public static decimal DailyRationLitres(Elf elf, Workshop workshop, int stockLitres)
@@ -24,6 +24,6 @@ public static class RationCalculator
 
     private static decimal NormalRationFor(Elf elf)
         => elf.Shift is Shift.Night
-            ? LitresPerShift * NightShiftBonus
+            ? LitresPerShift * (1 + NightBonus)
             : LitresPerShift;
 }
