@@ -1,0 +1,69 @@
+================================================================================
+THREAD 1 of 2: "Water ration, workshops: what we actually need"
+================================================================================
+
+From: Hazel Hollybrook <hazel.hollybrook@xmas.town>   (Chief Workshop Officer)
+To:   Alberon <alberon@xmas.town>
+Date: Thu 8 Oct 2026, 07:12
+Subject: Water ration, workshops: what we actually need
+
+Alberon,
+
+Pump 3 died again overnight. Toy Assembly had to hand out water in paper cups,
+and the cups were also out of stock. I cannot run a workshop like this.
+
+Santa says you are taking care of the rationing system, so here is how it
+should work. Right now every foreman does what they want.
+
+ - A craftsperson gets 3 litres of water per shift. The night shift gets 50%
+   more, because they work next to the ovens.
+ - An apprentice gets 2 litres, not 3. They are smaller. Doc Pepperpot signed
+   off. The night bonus applies to them too.
+ - Each workshop has a water tank. When the stock in a tank falls under 30% of
+   its capacity, we reduce the rations. The reduction is proportional and
+   gradual, not a sudden drop: at 15% (half of the threshold) everybody gets
+   half of their normal ration. At or above 30%, nobody is reduced.
+
+Please keep it simple. I have to explain it to elves who still believe water
+comes from the chimney.
+
+Hazel
+
+--------------------------------------------------------------------------------
+
+From: Alberon <alberon@xmas.town>
+To:   Hazel Hollybrook
+Date: Thu 8 Oct 2026, 08:40
+Subject: Re: Water ration, workshops: what we actually need
+
+Hazel,
+
+Understood. I will open WATER-214 with the headline only. The ticket tool truncates
+long texts and nobody reads them anyway. Two questions, so I do not guess:
+
+1. The night bonus and the reduction: which one comes first?
+2. Can the reduction bring someone down to nothing? What happens when a tank
+   is empty?
+
+Alberon
+
+--------------------------------------------------------------------------------
+
+From: Hazel Hollybrook
+To:   Alberon
+Date: Thu 8 Oct 2026, 09:05
+Subject: Re: Re: Water ration, workshops: what we actually need
+
+1. Bonus first, then the reduction. A night elf's 4.5 litres is the amount
+   that gets reduced.
+2. Never below 1.5 litres. Doc Pepperpot's rule, medical, not negotiable.
+   Even with an empty tank. An empty tank is a pipes problem, not an elf
+   problem.
+
+One more thing: the FORGE. Furnace elves cannot be put on a reduced ration,
+the heat there is serious. The whole forge is exempt from the reduction.
+The night bonus stays, of course.
+
+H.
+
+PS: someone ate the cookies I left for the reindeer. I have my suspicions.

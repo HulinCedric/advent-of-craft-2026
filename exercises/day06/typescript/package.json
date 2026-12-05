@@ -1,0 +1,14 @@
+{
+  "name": "workshop-water",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "7.0.2",
+    "vitest": "4.1.2"
+  }
+}

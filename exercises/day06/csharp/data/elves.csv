@@ -1,0 +1,10 @@
+name,workshop,role,shift
+Pip,Toy Assembly,CRAFTSPERSON,DAY
+Nutmeg,Toy Assembly,CRAFTSPERSON,NIGHT
+Tinsel,Toy Assembly,APPRENTICE,DAY
+Jingle,Toy Assembly,APPRENTICE,NIGHT
+Ember,Forge,CRAFTSPERSON,DAY
+Cinder,Forge,CRAFTSPERSON,NIGHT
+Sprig,Packing Hall,CRAFTSPERSON,DAY
+Holly,Packing Hall,CRAFTSPERSON,NIGHT
+Clove,Packing Hall,APPRENTICE,NIGHT

@@ -1,0 +1,64 @@
+================================================================================
+THREAD 2 of 2: "Re: water ration: Santa has opinions"
+================================================================================
+
+From: Santa <santa@xmas.town>
+To:   Alberon <alberon@xmas.town>
+Cc:   Hazel Hollybrook
+Date: Fri 9 Oct 2026, 18:30
+Subject: water ration: Santa has opinions
+
+Alberon my old friend,
+
+Hazel tells me the forge will be exempt from the reduction. I do not like it.
+Everybody makes an effort in this town, the forge included. Otherwise the other
+workshops will be angry, and they have tools.
+
+Also, rounding: I want the elves to get the nearest tenth of a litre. Nobody
+should get less than they deserve by 0.05 L. That is how strikes start.
+
+And please, PLEASE, have it written down properly this time. I do not want to
+hear "the AI understood it that way" ever again. I have had enough of that
+sentence for one lifetime.
+
+Santa
+
+--------------------------------------------------------------------------------
+
+From: Alberon <alberon@xmas.town>
+To:   Santa
+Cc:   Hazel Hollybrook
+Date: Sat 10 Oct 2026, 09:15
+Subject: Re: water ration: Santa has opinions
+
+Santa,
+
+The forge stays exempt from the reduction. Doc Pepperpot says less than 3
+litres in that heat is a medical problem, and I am not signing an incident
+report for that. Every other workshop is reduced in the same way, as Hazel
+described. The night bonus still applies in the forge.
+
+On rounding: we round DOWN to one tenth of a litre, always. The tank is the
+limit and we never promise water we do not have. If you want to give an elf
+0.05 L more, bring your own bucket.
+
+And yes, written down properly. That is exactly why I am asking one of the
+developers to take this and to come back to me with what is missing, before
+anything is built.
+
+Also: the sensors send negative readings when they break. Refuse them. An
+error, not a guess. A wrong ration is worse than no ration.
+
+Alberon
+
+--------------------------------------------------------------------------------
+
+From: Santa <santa@xmas.town>
+To:   Alberon
+Cc:   Hazel Hollybrook
+Date: Sat 10 Oct 2026, 11:02
+Subject: Re: Re: water ration: Santa has opinions
+
+Fine. You are the CTO. Do it your way, and keep it simple.
+
+Santa
