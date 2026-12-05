@@ -7,23 +7,22 @@ public static class RationCalculator
 
     public static decimal DailyRationLitres(Elf elf, Workshop workshop, int stockLitres)
     {
-        var ration = ShiftRationFor(elf);
+        var normalRation = NormalRationFor(elf);
 
-        if (workshop.Kind is WorkshopKind.Forge) return ration;
-        
+        if (workshop.Kind is WorkshopKind.Forge) return normalRation;
+
         var lowStockLitres = workshop.CapacityLitres * LowStockShareOfTank;
+        if (stockLitres >= lowStockLitres) return normalRation;
 
-        if (stockLitres >= lowStockLitres) return ration;
+        var reducedRation = normalRation * stockLitres / lowStockLitres;
 
-        var reducedRation = ration * stockLitres / lowStockLitres;
-        
         return ApplyMedicalRecommendation(reducedRation);
     }
 
     private static decimal ApplyMedicalRecommendation(decimal ration)
         => Math.Max(MinimumRationLitres, ration);
 
-    private static decimal ShiftRationFor(Elf elf)
+    private static decimal NormalRationFor(Elf elf)
         => elf.Shift is Shift.Night
             ? LitresPerShift * NightShiftBonus
             : LitresPerShift;
