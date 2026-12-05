@@ -33,6 +33,10 @@ public class RationCalculatorTests
     public void A_forge_elf_is_never_reduced()
         => WaterRationFor(AnElf().OnTheDayShift(), TheForge().WithAStockOf(100)).Should().Be(3.0m);
 
+    [Fact]
+    public void A_forge_elf_keeps_the_night_bonus() =>
+        WaterRationFor(AnElf().OnTheNightShift(), TheForge().WithAStockOf(100)).Should().Be(4.5m);
+
     private static decimal WaterRationFor(ElfBuilder elf) => WaterRationFor(elf, ToyAssembly());
 
     private static decimal WaterRationFor(ElfBuilder elf, WorkshopBuilder workshop)
