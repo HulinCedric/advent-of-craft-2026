@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/WaterNetwork/WaterNetwork.csproj" />
+  <Project Path="tests/WaterNetwork.Tests/WaterNetwork.Tests.csproj" />
+</Solution>
+
