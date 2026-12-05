@@ -7,15 +7,11 @@ public static class RationCalculator
     public static decimal DailyRationLitres(Elf elf, Workshop workshop, int stockLitres)
     {
         var normalRation = NormalRationFor(elf);
-
-        if (IsExemptFromTheReduction(workshop)) return normalRation;
-
         var tank = new Tank(workshop.CapacityLitres, stockLitres);
-        if (!tank.IsLow) return normalRation;
 
-        var reducedRation = normalRation * tank.StockLitres / tank.ReductionThresholdLitres;
+        if (IsExemptFromTheReduction(workshop) || !tank.IsLow) return normalRation;
 
-        return NeverBelowTheMedicalMinimum(reducedRation);
+        return NeverBelowTheMedicalMinimum(tank.ReduceInProportion(normalRation));
     }
 
     private static bool IsExemptFromTheReduction(Workshop workshop)
