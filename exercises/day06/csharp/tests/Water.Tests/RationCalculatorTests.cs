@@ -13,25 +13,15 @@ public class RationCalculatorTests
     [Fact]
     public void A_night_shift_elf_gets_4_5_litres() => WaterRationFor(AnElf().OnTheNightShift()).Should().Be(4.5m);
 
-    [Fact]
-    public void A_day_shift_ration_is_reduced_in_proportion_under_30_percent_of_the_tank()
-        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(400)).Should().Be(2.0m);
-
-    [Fact]
-    public void Nobody_is_reduced_while_the_stock_is_at_30_percent_of_the_tank()
-        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(600)).Should().Be(3.0m);
-
-    [Fact]
-    public void A_night_shift_ration_is_reduced_with_its_night_bonus_under_30_percent_of_the_tank()
-        => WaterRationFor(AnElf().OnTheNightShift(), ToyAssembly().WithAStockOf(400)).Should().Be(3.0m);
-
-    [Fact]
-    public void An_elf_never_gets_less_than_1_5_litres()
-        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAStockOf(60)).Should().Be(1.5m);
-
-    [Fact]
-    public void An_elf_still_gets_1_5_litres_from_an_empty_tank()
-        => WaterRationFor(AnElf().OnTheDayShift(), ToyAssembly().WithAnEmptyTank()).Should().Be(1.5m);
+    [Theory]
+    [InlineData(Shift.Day,   600, 3.0, "nobody is reduced at 30% of the tank")]
+    [InlineData(Shift.Day,   400, 2.0, "a ration is reduced in proportion under 30% of the tank")]
+    [InlineData(Shift.Night, 400, 3.0, "the night bonus is reduced too")]
+    [InlineData(Shift.Day,    60, 1.5, "an elf never gets less than the medical minimum")]
+    [InlineData(Shift.Day,     0, 1.5, "an elf still gets the medical minimum from an empty tank")]
+    public void Reduce_the_ration_when_the_stock_is_low(Shift shift, int stockLitres, decimal litres, string rule)
+        => WaterRationFor(AnElf().OnThe(shift), ToyAssembly().WithAStockOf(stockLitres))
+            .Should().Be(litres, because: rule);
 
     [Fact]
     public void A_forge_elf_is_never_reduced()
