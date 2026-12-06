@@ -314,13 +314,22 @@ règles sont les garde-fous posés dessus.
   tant que CTO, et le dernier message de Santa l’accepte. Les règles laissées en rouge (apprenti à 2 L, arrondi au
   dixième inférieur, mesures négatives refusées) ne donnent jamais moins d’eau que prévu : elles peuvent attendre lundi.
 - **Une question avant de livrer.** Ma première question à Alberon : un apprenti à la forge a droit à 2 L par shift,
-  mais il dit que moins de 3 L dans cette chaleur est un problème médical. Quelle règle l’emporte ?
+  mais il dit que moins de 3 L dans cette chaleur est un problème médical. Quelle règle l’emporte ? Un autre crafter a
+  bien vu où je voulais en venir : s’il choisit les 2 L, je pourrai facilement pointer l’incohérence. Ça se rapproche de
+  ce qu’on vit dans la vraie vie : il faut savoir amener les questions pour orienter dans la bonne direction.
 - **Un test à la fois.** Le test rouge d’abord, puis l’implémentation, puis le test suivant. J’ai implémenté les règles
   moi-même à partir du premier test rouge.
 - **Le langage du domaine, sans commentaires.** Plutôt que des commentaires, des noms qui portent le sens, pris dans
   les e-mails : `normalRation`, `NightBonus`, un `Tank` qui sait si son stock `IsLow` et qui réduit une ration
   `ReduceInProportion`, `IsExemptFromTheReduction`, `NeverBelowTheMedicalMinimum`. Pas de type `Ration` pour l’instant :
   il viendra avec l’arrondi.
+- **Le `Tank` n’est pas là par hasard.** On m’a suggéré une factory pour `Tank`, qui refuserait un stock négatif ; en
+  YAGNI, pas besoin à l’instant t. Je me la suis gardée pour plus tard, mais le `Tank` prépare la suite : on est
+  forcément biaisé par l’ensemble de nos connaissances. On m’a aussi fait remarquer qu’Alberon répond déjà à ma
+  troisième question dans un de ses e-mails.
+- **L’IA pour formuler, pas pour décider.** Je n’ai pas utilisé l’IA pour comprendre et définir les priorités, mais je
+  l’ai utilisée pour formuler ou reformuler. Le rapport des specs manquantes, c’est elle qui l’a écrit : elle écrit
+  mieux que moi ce que j’ai en tête et ce que j’ai pu lui transmettre dans un brouillon.
 - **Ça sentait la theory.** La réduction dépend surtout du stock, avec des frontières : une table de cas la montre d’un
   coup d’œil, avec la règle dans le `because`, comme l’inspection d’Alberon, qui est elle-même une table. Et xUnit
   convertit tout seul un `2.0` en `decimal`, pas besoin de `decimal.Parse`.
