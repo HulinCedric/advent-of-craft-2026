@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4, 5]
+done: [0, 1, 2, 3, 4, 5, 6]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -287,3 +287,50 @@ le code : prédire, lancer, lire la sortie, puis taper moi-même.
 
 Regarder des exemples de code idiomatique pour me faire l’œil au découpage, et donner un nom métier à chaque étape
 d’un pipeline.
+
+## Jour 06 : Ateliers en crise
+
+_Un ticket qui a l’air complet cache des règles : les retrouver dans les échanges, choisir les deux qui ne peuvent pas
+attendre, et documenter le reste_
+
+### Qu’est-ce qui vous a surpris ?
+
+Le ticket. « Si le stock de l’atelier est bas, réduire les rations » : sans les e-mails, comment savoir quoi faire ? À
+partir de quand, de combien, et jusqu’où ? Le code écrit à partir du ticket invente ces réponses, et il contient donc
+des règles que personne n’a décidées. Le vrai seuil, la forme de la réduction, l’apprenti, le plancher, la forge,
+l’arrondi et les capteurs n’étaient que dans les e-mails.
+
+Et un paradoxe : mes deux règles critiques n’ont de sens que s’il y a une réduction. Sans réduction causée par le
+stock, le cas des 1,5 L n’arrive jamais, et la forge n’a rien à craindre. La réduction fait partie du ticket ; mes deux
+règles sont les garde-fous posés dessus.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Choisir avec un critère.** J’ai choisi les deux règles de santé que recommande Doc Pepperpot : jamais en dessous de
+  1,5 L, même avec un réservoir vide, et pas de réduction pour la forge. La santé prime sur les notions d’optimisation
+  de ressources. Les systèmes ne doivent pas être responsables d’une catastrophe sanitaire : il y a une éthique. Et ça
+  va dans le sens du père Noël concernant les grèves.
+- **Qui décide, et quel message vient en dernier.** Santa conteste l’exemption de la forge, mais Alberon tranche en
+  tant que CTO, et le dernier message de Santa l’accepte. Les règles laissées en rouge (apprenti à 2 L, arrondi au
+  dixième inférieur, mesures négatives refusées) ne donnent jamais moins d’eau que prévu : elles peuvent attendre lundi.
+- **Une question avant de livrer.** Ma première question à Alberon : un apprenti à la forge a droit à 2 L par shift,
+  mais il dit que moins de 3 L dans cette chaleur est un problème médical. Quelle règle l’emporte ?
+- **Un test à la fois.** Le test rouge d’abord, puis l’implémentation, puis le test suivant. J’ai implémenté les règles
+  moi-même à partir du premier test rouge.
+- **Le langage du domaine, sans commentaires.** Plutôt que des commentaires, des noms qui portent le sens, pris dans
+  les e-mails : `normalRation`, `NightBonus`, un `Tank` qui sait si son stock `IsLow` et qui réduit une ration
+  `ReduceInProportion`, `IsExemptFromTheReduction`, `NeverBelowTheMedicalMinimum`. Pas de type `Ration` pour l’instant :
+  il viendra avec l’arrondi.
+- **Ça sentait la theory.** La réduction dépend surtout du stock, avec des frontières : une table de cas la montre d’un
+  coup d’œil, avec la règle dans le `because`, comme l’inspection d’Alberon, qui est elle-même une table. Et xUnit
+  convertit tout seul un `2.0` en `decimal`, pas besoin de `decimal.Parse`.
+
+### Que ferez-vous autrement lundi ?
+
+Devant un ticket trop court, ne pas deviner en silence : écrire mes hypothèses, les poser en questions au porteur du
+besoin, et ne rien livrer tant que les règles qui touchent à la santé ne sont pas confirmées.
+
+Dans les échanges, chercher qui décide et quel message vient en dernier, avant d’implémenter l’avis de quelqu’un qui
+n’a pas le dernier mot.
+
+Prioriser par le tort que cause une règle absente, et la santé avant l’optimisation.
