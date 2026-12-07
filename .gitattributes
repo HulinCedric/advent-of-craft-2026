@@ -5,6 +5,8 @@ mvnw text eol=lf
 *.sh text eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+# golden masters are compared byte for byte: keep LF on every OS
+*.approved.txt text eol=lf
 *.png binary
 *.jpg binary
 *.webp binary

@@ -20,5 +20,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **05** | **[Apprenez à utiliser une nouvelle stack](day05/README.md)**<br><sub>🎯 essayez une nouvelle stack en test first</sub> | Dans un langage que je découvre, je peux partir d’un test que je comprends pour écrire le suivant. | `Design` `Refactoring` | 🔀 IA facultative<br>⏱️ 20 min |
 | **06** | **[Ateliers en crise](day06/README.md)**<br><sub>🎯 trouvez ce que le ticket n'a pas dit</sub> | Remontez à la source de chaque règle pour expliquer vos priorités et les questions qui restent ouvertes. | `AI Mindset` `Design` | 🔀 IA facultative<br>⏱️ 25 min |
 | **07** | **[Faire du pair avec un agent](day07/README.md)**<br><sub>🎯 faire équipe avec votre agent IA</sub> | Faire du pair avec un agent : rôles explicites (driver, navigator), une règle commune écrite sous forme de skill | `AI Mindset` `Agentic Engineering` | 🤖 Avec IA<br>⏱️ 25 min |
+| **08** | **[Pas de test rouge, pas de prime](day08/README.md)**<br><sub>🎯 réclamez une prime avec un test qui échoue</sub> | Un bug est traité quand un test l'a fait échouer, pour la bonne raison, avant la correction | `Debugging` | 🔀 IA facultative<br>⏱️ 40 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>

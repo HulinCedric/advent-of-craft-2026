@@ -20,5 +20,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **05** | **[Learn and use a new stack](day05/README_EN.md)**<br><sub>🎯 try a stack test first</sub> | I can use a test I understand to write my next one in a language I’m still learning. | `Design` `Refactoring` | 🔀 AI optional<br>⏱️ 20 min |
 | **06** | **[Workshops in crisis](day06/README_EN.md)**<br><sub>🎯 find what the ticket never said</sub> | Trace each rule to its source so you can explain what to fix first and what still needs an answer. | `AI Mindset` `Design` | 🔀 AI optional<br>⏱️ 25 min |
 | **07** | **[Pair with an agent](day07/README_EN.md)**<br><sub>🎯 pair up with your AI agent</sub> | Pair with an agent: explicit driver and navigator roles, one shared rule written down as a skill | `AI Mindset` `Agentic Engineering` | 🤖 With AI<br>⏱️ 25 min |
+| **08** | **[No red test, no bounty](day08/README_EN.md)**<br><sub>🎯 claim bounties with red tests</sub> | A bug is handled once a test has made it fail, for the right reason, before the fix | `Debugging` | 🔀 AI optional<br>⏱️ 40 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>

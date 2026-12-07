@@ -1,0 +1,85 @@
+namespace ChristmasTown.LeakAlerts;
+
+public class LeakAlertsTests
+{
+    private readonly List<Alert> _paged = new();
+
+    private LeakAlerts ServiceWith(params Reading[] readings) =>
+        new(new FakeReadingStore(readings), new RecordingPager(_paged));
+
+    [Fact]
+    public void Alerts_the_night_elf_when_the_level_is_low()
+    {
+        var service = ServiceWith(new Reading("north", 8));
+
+        var alerts = service.AlertsFor("north", [new Elf("Pip", 3)]);
+
+        Assert.Single(alerts);
+        Assert.Equal("Pip", alerts[0].Elf);
+        Assert.Equal(8, alerts[0].Level);
+    }
+
+    [Fact]
+    public void Stays_quiet_when_the_level_is_fine()
+    {
+        var service = ServiceWith(new Reading("north", 20));
+
+        Assert.Empty(service.AlertsFor("north", [new Elf("Pip", 3)]));
+    }
+
+    [Fact]
+    public void Does_not_page_the_day_shift()
+    {
+        var service = ServiceWith(new Reading("north", 8));
+
+        Assert.Empty(service.AlertsFor("north", [new Elf("Tilly", 1)]));
+    }
+
+    [Fact]
+    public void Ignores_readings_from_other_zones()
+    {
+        var service = ServiceWith(new Reading("south", 8));
+
+        Assert.Empty(service.AlertsFor("north", [new Elf("Pip", 4)]));
+    }
+
+    [Fact]
+    public void Every_alert_is_paged()
+    {
+        var service = ServiceWith(new Reading("north", 5));
+
+        var alerts = service.AlertsFor("north", [new Elf("Pip", 3)]);
+
+        Assert.Equal(alerts, _paged);
+    }
+
+    [Fact]
+    public void Counts_the_elves_on_shifts_three_and_four()
+    {
+        var service = ServiceWith();
+
+        var coverage = service.NightCoverage([new Elf("Pip", 3), new Elf("Wren", 4), new Elf("Tilly", 1)]);
+
+        Assert.Equal(2, coverage);
+    }
+
+    [Fact]
+    public void Stamps_the_alert_with_the_current_time()
+    {
+        var service = ServiceWith(new Reading("north", 5));
+
+        var alert = service.AlertsFor("north", [new Elf("Pip", 3)])[0];
+
+        Assert.InRange((DateTimeOffset.UtcNow - alert.At).Duration().TotalMilliseconds, 0, 350);
+    }
+
+    private sealed class FakeReadingStore(params Reading[] readings) : IReadingStore
+    {
+        public IReadOnlyList<Reading> AllReadings() => readings;
+    }
+
+    private sealed class RecordingPager(List<Alert> paged) : IPager
+    {
+        public void Send(string apiKey, Alert alert) => paged.Add(alert);
+    }
+}
