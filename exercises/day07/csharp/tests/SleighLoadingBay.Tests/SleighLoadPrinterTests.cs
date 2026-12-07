@@ -1,17 +1,20 @@
 using ChristmasTown.LoadingBay;
+using SleighLoadingBay.Tests.Builders;
+using static SleighLoadingBay.Tests.Builders.GiftBuilder;
+using static SleighLoadingBay.Tests.Builders.SleighLoadBuilder;
 
 namespace SleighLoadingBay.Tests;
 
 public class SleighLoadPrinterTests
 {
-    private static string Capture(IReadOnlyList<Gift> gifts)
+    private static string Capture(SleighLoadBuilder sleighLoad)
     {
         var original = Console.Out;
         var buffer = new StringWriter();
         Console.SetOut(buffer);
         try
         {
-            SleighLoadPrinter.PrintLoad(SleighLoad.From(gifts));
+            SleighLoadPrinter.PrintLoad(sleighLoad.Build());
         }
         finally
         {
@@ -23,7 +26,7 @@ public class SleighLoadPrinterTests
     [Fact]
     public void ListsEachGiftThenReportsOk()
     {
-        var output = Capture([new Gift("train", 2.5), new Gift("bike", 12)]);
+        var output = Capture(ASleighLoad().With(A("train").Weighing(2.5), A("bike").Weighing(12)));
 
         Assert.Equal("train 2.5kg\nbike 12.0kg\nOK 14.5\n", output);
     }
@@ -31,7 +34,7 @@ public class SleighLoadPrinterTests
     [Fact]
     public void ReportsOverloadAboveTheLimit()
     {
-        var output = Capture([new Gift("piano", 300), new Gift("anvil", 201)]);
+        var output = Capture(ASleighLoad().With(A("piano").Weighing(300), A("anvil").Weighing(201)));
 
         Assert.Equal("piano 300.0kg\nanvil 201.0kg\nOVERLOAD\n", output);
     }
@@ -39,7 +42,7 @@ public class SleighLoadPrinterTests
     [Fact]
     public void ExactlyTheLimitIsStillOk()
     {
-        var output = Capture([new Gift("piano", 500)]);
+        var output = Capture(ASleighLoad().With(A("piano").Weighing(500)));
 
         Assert.Equal("piano 500.0kg\nOK 500.0\n", output);
     }
