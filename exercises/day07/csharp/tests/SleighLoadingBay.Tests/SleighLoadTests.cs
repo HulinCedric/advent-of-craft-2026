@@ -1,5 +1,6 @@
-using ChristmasTown.LoadingBay;
 using FluentAssertions;
+using static SleighLoadingBay.Tests.Builders.GiftBuilder;
+using static SleighLoadingBay.Tests.Builders.SleighLoadBuilder;
 
 namespace SleighLoadingBay.Tests;
 
@@ -8,7 +9,7 @@ public class SleighLoadTests
     [Fact]
     public void TheTotalIsTheSumOfTheGifts()
     {
-        var load = SleighLoad.From([new Gift("train", 2.5), new Gift("bike", 12)]);
+        var load = ASleighLoad().With(AGift().Weighing(2.5), AGift().Weighing(12)).Build();
 
         load.TotalKg().Should().Be(14.5);
     }
@@ -16,7 +17,7 @@ public class SleighLoadTests
     [Fact]
     public void ALoadUnderTheLimitIsNotAnOverload()
     {
-        var load = SleighLoad.From([new Gift("train", 2.5), new Gift("bike", 12)]);
+        var load = ASleighLoad().With(AGift().Weighing(2.5), AGift().Weighing(12)).Build();
 
         load.IsOverload().Should().BeFalse();
     }
@@ -24,7 +25,7 @@ public class SleighLoadTests
     [Fact]
     public void ALoadAboveTheLimitIsAnOverload()
     {
-        var load = SleighLoad.From([new Gift("piano", 300), new Gift("anvil", 201)]);
+        var load = ASleighLoad().With(AGift().Weighing(300), AGift().Weighing(201)).Build();
 
         load.IsOverload().Should().BeTrue();
     }
@@ -32,7 +33,7 @@ public class SleighLoadTests
     [Fact]
     public void ALoadExactlyAtTheLimitIsNotAnOverload()
     {
-        var load = SleighLoad.From([new Gift("piano", 500)]);
+        var load = ASleighLoad().With(AGift().Weighing(500)).Build();
 
         load.IsOverload().Should().BeFalse();
     }
