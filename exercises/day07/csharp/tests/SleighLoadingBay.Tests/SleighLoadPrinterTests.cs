@@ -2,7 +2,7 @@ using ChristmasTown.LoadingBay;
 
 namespace SleighLoadingBay.Tests;
 
-public class SleighLoadTests
+public class SleighLoadPrinterTests
 {
     private static string Capture(IReadOnlyList<Gift> gifts)
     {
@@ -11,7 +11,7 @@ public class SleighLoadTests
         Console.SetOut(buffer);
         try
         {
-            SleighLoad.PrintLoad(gifts);
+            SleighLoadPrinter.PrintLoad(gifts);
         }
         finally
         {

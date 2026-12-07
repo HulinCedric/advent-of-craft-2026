@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace ChristmasTown.LoadingBay;
 
-public static class SleighLoad
+public static class SleighLoadPrinter
 {
     internal static void PrintLoad(IReadOnlyList<Gift> gifts)
     {
