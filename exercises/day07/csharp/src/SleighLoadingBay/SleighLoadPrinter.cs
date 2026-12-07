@@ -11,16 +11,19 @@ public static class SleighLoadPrinter
             Console.WriteLine(g.Name + " " + Format(g.Kg) + "kg");
         }
 
-        var total = TotalKg(gifts);
-        if (IsOverload(total))
+        var sleighLoad = SleighLoad.From(gifts);
+        if (sleighLoad.IsOverload())
             Console.WriteLine("OVERLOAD");
         else
-            Console.WriteLine("OK " + Format(total));
+            Console.WriteLine("OK " + Format(sleighLoad.TotalKg()));
     }
 
-    private static bool IsOverload(double total) => total > 500;
-
-    private static double TotalKg(IReadOnlyList<Gift> gifts) => gifts.Sum(g => g.Kg);
-
     private static string Format(double value) => value.ToString("0.0###############", CultureInfo.InvariantCulture);
+}
+
+internal record SleighLoad(IReadOnlyList<Gift> Gifts)
+{
+    public static SleighLoad From(IReadOnlyList<Gift> gifts) => new(gifts);
+    public double TotalKg() => Gifts.Sum(g => g.Kg);
+    public bool IsOverload() => TotalKg() > 500;
 }
