@@ -6,10 +6,9 @@ public static class SleighLoad
 {
     internal static void PrintLoad(IReadOnlyList<Gift> gifts)
     {
-        double total = 0;
+        var total = TotalKg(gifts);
         foreach (var g in gifts)
         {
-            total += g.Kg;
             Console.WriteLine(g.Name + " " + Format(g.Kg) + "kg");
         }
         if (total > 500)
@@ -20,6 +19,12 @@ public static class SleighLoad
         {
             Console.WriteLine("OK " + Format(total));
         }
+    }
+
+    private static double TotalKg(IReadOnlyList<Gift> gifts)
+    {
+        double total = gifts.Sum(g => g.Kg);
+        return total;
     }
 
     private static string Format(double value) =>
