@@ -37,4 +37,12 @@ public class SleighLoadTests
 
         load.IsOverload().Should().BeFalse();
     }
+
+    [Fact]
+    public void ALoadAboveOneHundredKgPerReindeerIsAnOverload()
+    {
+        var load = ASleighLoad().PulledBy(3).With(AGift().Weighing(301)).Build();
+
+        load.IsOverload().Should().BeTrue();
+    }
 }
