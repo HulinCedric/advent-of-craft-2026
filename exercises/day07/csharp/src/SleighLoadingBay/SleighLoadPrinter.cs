@@ -20,9 +20,12 @@ public static class SleighLoadPrinter
     private static string Format(double value) => value.ToString("0.0###############", CultureInfo.InvariantCulture);
 }
 
-internal record SleighLoad(IReadOnlyList<Gift> Gifts)
+internal record SleighLoad(IReadOnlyList<Gift> Gifts, int Reindeer)
 {
-    public static SleighLoad From(IReadOnlyList<Gift> gifts) => new(gifts);
+    private const double MaximumKgPerReindeer = 100;
+
+    public static SleighLoad From(IReadOnlyList<Gift> gifts, int reindeer) => new(gifts, reindeer);
     public double TotalKg() => Gifts.Sum(g => g.Kg);
-    public bool IsOverload() => TotalKg() > 500;
+    private double MaximumKg() => MaximumKgPerReindeer * Reindeer;
+    public bool IsOverload() => TotalKg() > MaximumKg();
 }
