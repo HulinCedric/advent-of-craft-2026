@@ -6,12 +6,12 @@ public static class SleighLoadPrinter
 {
     internal static void PrintLoad(IReadOnlyList<Gift> gifts)
     {
-        foreach (var g in gifts)
+        var sleighLoad = SleighLoad.From(gifts);
+        foreach (var g in sleighLoad.Gifts)
         {
             Console.WriteLine(g.Name + " " + Format(g.Kg) + "kg");
         }
 
-        var sleighLoad = SleighLoad.From(gifts);
         if (sleighLoad.IsOverload())
             Console.WriteLine("OVERLOAD");
         else
