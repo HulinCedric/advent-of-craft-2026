@@ -4,9 +4,8 @@ namespace ChristmasTown.LoadingBay;
 
 public static class SleighLoadPrinter
 {
-    internal static void PrintLoad(IReadOnlyList<Gift> gifts)
+    internal static void PrintLoad(SleighLoad sleighLoad)
     {
-        var sleighLoad = SleighLoad.From(gifts);
         foreach (var g in sleighLoad.Gifts)
         {
             Console.WriteLine(g.Name + " " + Format(g.Kg) + "kg");

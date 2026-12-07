@@ -11,7 +11,7 @@ public class SleighLoadPrinterTests
         Console.SetOut(buffer);
         try
         {
-            SleighLoadPrinter.PrintLoad(gifts);
+            SleighLoadPrinter.PrintLoad(SleighLoad.From(gifts));
         }
         finally
         {
