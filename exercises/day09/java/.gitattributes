@@ -1,0 +1,3 @@
+* text=auto
+# golden masters are compared byte for byte: keep LF on every OS
+*.approved.txt text eol=lf
