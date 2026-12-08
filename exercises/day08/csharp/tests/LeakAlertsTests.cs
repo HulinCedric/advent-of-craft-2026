@@ -52,6 +52,17 @@ public class LeakAlertsTests
     }
 
     [Fact]
+    public void Pages_the_rest_of_the_night_shift_when_a_pager_fails()
+    {
+        _pager.WillFailFor("Pip");
+        var service = ServiceWith(new Reading("north", 8));
+
+        service.AlertsFor("north", [new Elf("Pip", 3), new Elf("Wren", 4)]);
+
+        Assert.Equal(["Wren"], _paged.Select(alert => alert.Elf).ToList());
+    }
+
+    [Fact]
     public void Stays_quiet_when_the_level_is_fine()
     {
         var service = ServiceWith(new Reading("north", 20));
@@ -145,12 +156,20 @@ public class LeakAlertsTests
     private sealed class RecordingPager(List<Alert> paged) : IPager
     {
         private TimeSpan _responseTime = TimeSpan.Zero;
+        private string? _elfWithAFailingPager;
 
         public void WillRespondAfter(TimeSpan responseTime) => _responseTime = responseTime;
+
+        public void WillFailFor(string elf) => _elfWithAFailingPager = elf;
 
         public void Send(string apiKey, Alert alert)
         {
             Thread.Sleep(_responseTime);
+            if (alert.Elf == _elfWithAFailingPager)
+            {
+                throw new InvalidOperationException($"The pager of {alert.Elf} is down");
+            }
+
             paged.Add(alert);
         }
     }
