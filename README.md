@@ -51,6 +51,7 @@ Ce dépôt rassemble les énoncés, le code de départ et les solutions :
 | [challenges/](challenges/README.md) | Énoncés du jour en anglais et en français |
 | [exercises/](exercises/) | Code de départ, dans `dayNN/<stack>/` |
 | [solutions/](solutions/) | Explications pas à pas et code des solutions, publiés le lendemain |
+| [toolkit/](toolkit/README.md) | Un petit kit pour votre assistant IA, les jours avec IA : des règles de base et des skills |
 
 Pour suivre l’aventure et le calendrier, rendez-vous sur [adventofcraft.com](https://www.adventofcraft.com/).
 

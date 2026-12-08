@@ -51,6 +51,7 @@ This repository holds the briefs, starting code, and solutions:
 | [challenges/](challenges/README_EN.md) | Daily briefs in English and French |
 | [exercises/](exercises/) | Starting code, under `dayNN/<stack>/` |
 | [solutions/](solutions/) | Walkthroughs and solution code, released the next day |
+| [toolkit/](toolkit/README_EN.md) | A small kit for your AI assistant on the days with AI: ground rules and skills |
 
 To follow the adventure and the calendar, head to [adventofcraft.com](https://www.adventofcraft.com/).
 

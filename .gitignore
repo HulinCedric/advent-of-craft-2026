@@ -17,6 +17,3 @@ coverage/
 .vs/
 *.iml
 
-# Personal: your own reflections, never pushed by accident
-journey.md
-
