@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4, 5, 6]
+done: [0, 1, 2, 3, 4, 5, 6, 7]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -343,3 +343,43 @@ Dans les échanges, chercher qui décide et quel message vient en dernier, avant
 n’a pas le dernier mot.
 
 Prioriser par le tort que cause une règle absente, et la santé avant l’optimisation.
+
+## Jour 07 : Faire du pair avec un agent
+
+_Écrire sa skill de pair, la charger dans un agent, et faire du pair sur une fonctionnalité qui tient en trois lignes_
+
+### Qu’est-ce qui vous a surpris ?
+
+L’échec. J’ai fait deux tentatives de skill avec Claude : une première avec un prompt socratique, où il me posait une
+question à la fois pour que je définisse les règles, puis une seconde en mode « je te fais confiance ». Dans les deux
+cas, ça ne m’allait pas. Les rôles, qui fait quoi, la passation ne se passaient pas bien. Ou l’objectif n’était pas
+bien compris, et les étapes n’allaient pas dans la bonne direction, même après discussion.
+
+Et le paradoxe : une fois passé en solo, j’ai fait le refactoring préparatoire seul, puis j’ai donné à l’agent une
+intention à la fois (tester la logique en isolation, des builders, la fonctionnalité en commençant par le test). La
+fonctionnalité est sortie en six minutes, sans skill.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **La cérémonie ne remplace pas la direction.** Mes deux skills réglaient le comment : qui dit « go », qui commite,
+  quand on change de rôle. Aucune ne faisait partager où l’on allait. Lors de la deuxième tentative, l’agent a pris sa
+  propre direction, un `LoadResult` calculé par une méthode statique, alors que je voulais un `SleighLoad` qui porte
+  ses cadeaux et sa règle. Discuter étape par étape ne rattrape pas une destination qui n’est que dans une tête.
+- **Des règles décidées à froid ne tiennent pas.** Les réponses données une par une avant la session ont changé dès
+  qu’on a joué : la règle des commits a changé trois fois en dix minutes, et le navigateur qui ne posait que des
+  questions est devenu du strong-style. Quatre des dix commits de la première session sont des corrections de la
+  skill.
+- **« Je te fais confiance » ne suffit pas non plus.** La seconde skill, écrite sans moi, optimisait le confort de
+  l’agent : il pilote, il commite tout seul, peu d’allers-retours. Plus rapide, mais vers son design à lui.
+- **Ce qui a marché, c’est du strong-style sans le dire.** À la fin, j’avais l’idée et l’agent avait le clavier : une
+  intention par message, un test rouge qui force l’arrivée des rennes, puis la fonctionnalité. Le pair a fonctionné
+  quand je naviguais vraiment, avec une direction claire.
+
+### Que ferez-vous autrement lundi ?
+
+Avant de faire du pair avec un agent, poser d’abord la destination : le design visé, en une phrase ou un croquis, avant
+les règles de cérémonie. Écrire une skill courte, la jouer tout de suite, et la corriger après la session plutôt que
+pendant.
+
+Pour le débat entre le Père Noël et Alberon : l’IA accélère, mais seulement une fois que la direction est partagée. Le
+pair avec un humain sert justement à transmettre cette direction.
