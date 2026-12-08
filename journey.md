@@ -371,9 +371,9 @@ fonctionnalité est sortie en six minutes, sans skill.
   skill.
 - **« Je te fais confiance » ne suffit pas non plus.** La seconde skill, écrite sans moi, optimisait le confort de
   l’agent : il pilote, il commite tout seul, peu d’allers-retours. Plus rapide, mais vers son design à lui.
-- **Ce qui a marché, c’est du strong-style sans le dire.** À la fin, j’avais l’idée et l’agent avait le clavier : une
-  intention par message, un test rouge qui force l’arrivée des rennes, puis la fonctionnalité. Le pair a fonctionné
-  quand je naviguais vraiment, avec une direction claire.
+- **Ce qui a marché, c’était sans skill.** À la fin, ni rôles, ni « go », ni règles de session : j’avais fait le
+  refactoring seul, le design était dans ma tête, et je donnais à l’agent une intention à la fois, jusqu’au test rouge
+  qui force l’arrivée des rennes. Ce n’était plus du pair, juste une direction claire.
 
 ### Que ferez-vous autrement lundi ?
 
