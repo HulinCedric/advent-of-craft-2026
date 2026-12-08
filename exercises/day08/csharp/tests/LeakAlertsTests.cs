@@ -4,12 +4,15 @@ public class LeakAlertsTests
 {
     private readonly List<Alert> _paged = new();
     private readonly FakeReadingStore _readingStore = new();
+    private readonly RecordingPager _pager;
+
+    public LeakAlertsTests() => _pager = new RecordingPager(_paged);
 
     private LeakAlerts ServiceWith(params Reading[] readings)
     {
         _readingStore.AlreadyContains(readings);
 
-        return new LeakAlerts(_readingStore, new RecordingPager(_paged));
+        return new LeakAlerts(_readingStore, _pager);
     }
 
     [Fact]
@@ -112,6 +115,17 @@ public class LeakAlertsTests
         Assert.InRange((DateTimeOffset.UtcNow - alert.At).Duration().TotalMilliseconds, 0, 350);
     }
 
+    [Fact]
+    public void Stamps_the_alert_with_the_current_time_even_when_the_pager_is_slow()
+    {
+        _pager.WillRespondAfter(TimeSpan.FromMilliseconds(200));
+        var service = ServiceWith(new Reading("north", 5));
+
+        var alert = service.AlertsFor("north", [new Elf("Pip", 3)])[0];
+
+        Assert.InRange((DateTimeOffset.UtcNow - alert.At).Duration().TotalMilliseconds, 0, 350);
+    }
+
     private sealed class FakeReadingStore : IReadingStore
     {
         private int _calls;
@@ -130,6 +144,14 @@ public class LeakAlertsTests
 
     private sealed class RecordingPager(List<Alert> paged) : IPager
     {
-        public void Send(string apiKey, Alert alert) => paged.Add(alert);
+        private TimeSpan _responseTime = TimeSpan.Zero;
+
+        public void WillRespondAfter(TimeSpan responseTime) => _responseTime = responseTime;
+
+        public void Send(string apiKey, Alert alert)
+        {
+            Thread.Sleep(_responseTime);
+            paged.Add(alert);
+        }
     }
 }
