@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4, 5, 6, 7]
+done: [0, 1, 2, 3, 4, 5, 6, 7, 8]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -383,3 +383,44 @@ pendant.
 
 Pour le débat entre le Père Noël et Alberon : l’IA accélère, mais seulement une fois que la direction est partagée. Le
 pair avec un humain sert justement à transmettre cette direction.
+
+## Jour 08 : Pas de test rouge, pas de prime
+
+_Pour chaque plainte, un test qui échoue pour la bonne raison, avant de toucher au code_
+
+### Qu’est-ce qui vous a surpris ?
+
+Tous les tests étaient verts, et pourtant quatre plaintes tenaient. Les tests existants vérifiaient ce que le code fait,
+pas ce que les elfes vivent la nuit.
+
+Et ma première idée pour la base qui sature : gonfler les volumes, 1 000 elfes et 1 000 relevés. Le test ne se serait
+jamais terminé, avec environ 55 heures de `Sleep`. Un test de charge rend le bug lent, pas visible. Mon autre idée, un
+bipeur lent, n’expliquait pas la base qui sature, mais c’était exactement ce qu’il fallait pour le build instable.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Observer la cause plutôt que reproduire la charge.** Pour la base qui sature, un fake qui compte ses lectures
+  suffit : 2 elfes de nuit, 2 lectures au lieu d’une. C’est le test dont je suis le plus fier, et c’est le N+1 du jour
+  04 vu depuis un test.
+- **Créer la condition exprès.** Le build qui échoue une nuit sur trois attend une condition : le temps. Un bipeur qui
+  répond après 200 ms la provoque à chaque fois, et le test instable devient rouge à tous les coups.
+- **L’assertion de la plainte.** Pip dit qu’il a été bipé six fois : le test vérifie le bipeur, pas la liste renvoyée,
+  avec une seule assertion. Deux relevés identiques suffisent pour montrer « six fois ».
+- **Le piège : qui d’autre ?** Un rapport de bug raconte un instant. Un second test avec Pip et Wren protège la future
+  correction : retirer les doublons ne doit priver personne de son alerte.
+- **Des fakes qui se lisent comme des phrases.** `AlreadyContains(...)`, `ShouldHaveBeenCalledOnce()`,
+  `WillRespondAfter(...)`, `WillFailFor(...)`.
+- **Les questions hors du code.** Ma question sur Pip est devenue un `// TODO`, puis une question pour Alberon : une
+  alerte par zone, ou une nouvelle alerte quand le niveau continue de baisser ?
+- **Toutes les preuves d’abord.** J’ai choisi de trouver toutes les primes avant de corriger : cinq tests rouges, aucune
+  correction. La nuit de Wren, je la garde pour moi jusqu’à la sortie de la solution.
+- **Seul, puis avec l’IA.** J’ai commencé seul, puis l’agent m’a guidé par des questions sans donner la réponse, et il
+  a écrit deux des tests à ma demande, une fois la piste trouvée. Ça s’est mieux passé qu’hier.
+
+### Que ferez-vous autrement lundi ?
+
+Devant un bug qu’on ne reproduit pas, chercher ce qu’on peut observer (un compteur, un temps, une panne) et provoquer
+la condition exprès, plutôt que d’attendre qu’elle revienne.
+
+Devant un rapport de bug, me demander qui d’autre peut être touché de la même manière, et l’écrire en test avant de
+corriger.
