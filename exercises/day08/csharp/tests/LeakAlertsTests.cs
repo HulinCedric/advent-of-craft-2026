@@ -3,9 +3,14 @@ namespace ChristmasTown.LeakAlerts;
 public class LeakAlertsTests
 {
     private readonly List<Alert> _paged = new();
+    private readonly FakeReadingStore _readingStore = new();
 
-    private LeakAlerts ServiceWith(params Reading[] readings) =>
-        new(new FakeReadingStore(readings), new RecordingPager(_paged));
+    private LeakAlerts ServiceWith(params Reading[] readings)
+    {
+        _readingStore.AlreadyContains(readings);
+
+        return new LeakAlerts(_readingStore, new RecordingPager(_paged));
+    }
 
     [Fact]
     public void Alerts_the_night_elf_when_the_level_is_low()
@@ -49,6 +54,16 @@ public class LeakAlertsTests
         var service = ServiceWith(new Reading("north", 20));
 
         Assert.Empty(service.AlertsFor("north", [new Elf("Pip", 3)]));
+    }
+
+    [Fact]
+    public void Does_not_load_the_store_more_as_the_night_shift_grows()
+    {
+        var service = ServiceWith(new Reading("north", 20));
+
+        service.AlertsFor("north", [new Elf("Pip", 3), new Elf("Wren", 4)]);
+
+        _readingStore.ShouldHaveBeenCalledOnce();
     }
 
     [Fact]
@@ -97,9 +112,20 @@ public class LeakAlertsTests
         Assert.InRange((DateTimeOffset.UtcNow - alert.At).Duration().TotalMilliseconds, 0, 350);
     }
 
-    private sealed class FakeReadingStore(params Reading[] readings) : IReadingStore
+    private sealed class FakeReadingStore : IReadingStore
     {
-        public IReadOnlyList<Reading> AllReadings() => readings;
+        private int _calls;
+        private IReadOnlyList<Reading> _readings = [];
+
+        public IReadOnlyList<Reading> AllReadings()
+        {
+            _calls++;
+            return _readings;
+        }
+
+        public void AlreadyContains(params Reading[] readings) => _readings = readings;
+
+        public void ShouldHaveBeenCalledOnce() => Assert.Equal(1, _calls);
     }
 
     private sealed class RecordingPager(List<Alert> paged) : IPager
