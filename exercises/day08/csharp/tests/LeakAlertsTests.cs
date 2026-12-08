@@ -20,6 +20,18 @@ public class LeakAlertsTests
     }
 
     [Fact]
+    public void Pages_the_night_elf_only_once_for_the_same_drop()
+    {
+        var service = ServiceWith(
+            new Reading("north", 8),
+            new Reading("north", 8));
+
+        service.AlertsFor("north", [new Elf("Pip", 3)]);
+
+        Assert.Single(_paged);
+    }
+
+    [Fact]
     public void Stays_quiet_when_the_level_is_fine()
     {
         var service = ServiceWith(new Reading("north", 20));
