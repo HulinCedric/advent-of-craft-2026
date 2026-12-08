@@ -1,0 +1,4 @@
+[package]
+name = "sleigh-loading-bay"
+version = "0.1.0"
+edition = "2021"
