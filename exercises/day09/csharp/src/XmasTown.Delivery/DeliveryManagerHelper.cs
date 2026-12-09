@@ -6,9 +6,11 @@ public static class DeliveryManagerHelper
     public const string CLASSIC_SLEIGH = "CLASSIC_SLEIGH";
     public const string MAGIC_SLEIGH = "MAGIC_SLEIGH";
     public const string MAGIC_TRUCK = "MAGIC_TRUCK";
+    public const string DRONE = "DRONE";
 
     public const int NEAR_LIMIT_KM = 500;
     public const int MAX_CLASSIC_SLEIGH_WEIGHT = 30000;
+    public const int MAX_DRONE_WEIGHT = 999;
 
     // Converts a delivery mode into its short code
     public static string CodeFor(string mode)
@@ -27,6 +29,8 @@ public static class DeliveryManagerHelper
                 return "SLG_MAGIC";
             case MAGIC_TRUCK:
                 return "TRK_MAGIC";
+            case DRONE:
+                return "DRN";
             default:
                 return null;
         }
@@ -35,6 +39,11 @@ public static class DeliveryManagerHelper
     public static bool IsHeavy(Gift gift)
     {
         return gift.WeightInGrams > MAX_CLASSIC_SLEIGH_WEIGHT;
+    }
+
+    public static bool IsLightParcel(Gift gift)
+    {
+        return !gift.IsDigital && gift.WeightInGrams <= MAX_DRONE_WEIGHT;
     }
 
     public static bool IsWater(Destination destination)
