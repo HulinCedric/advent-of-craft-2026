@@ -27,6 +27,30 @@ public class DeliveryPlannerTests
     }
 
     [Fact]
+    public void Sends_a_1_kg_parcel_to_a_near_city_by_classic_sleigh()
+    {
+        _planner.ChooseDeliveryMethod(new Gift("G004", "Wooden train", 1000, false), new Destination("Rovaniemi", 120, false, false));
+
+        Assert.Contains("2026-12-24;G004;SLG", _ledger.Lines);
+    }
+
+    [Fact]
+    public void Sends_a_parcel_to_Kiruna_at_exactly_500_km_by_classic_sleigh()
+    {
+        _planner.ChooseDeliveryMethod(new Gift("G005", "Wooden train", 1200, false), new Destination("Kiruna", 500, false, false));
+
+        Assert.Contains("2026-12-24;G005;SLG", _ledger.Lines);
+    }
+
+    [Fact]
+    public void Sends_no_classic_sleigh_to_a_city_501_km_away()
+    {
+        _planner.ChooseDeliveryMethod(new Gift("G006", "Wooden train", 1200, false), new Destination("Luleå", 501, false, false));
+
+        Assert.DoesNotContain("2026-12-24;G006;SLG", _ledger.Lines);
+    }
+
+    [Fact]
     public void Sends_a_gift_across_the_ocean_by_magic_sleigh()
     {
         _planner.ChooseDeliveryMethod(new Gift("G003", "Kite", 900, false), new Destination("Montréal", 4200, false, true));
