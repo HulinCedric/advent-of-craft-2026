@@ -2,7 +2,7 @@
 
 > Implement ticket DEL-42: parcels under 1 kg going to a near destination now fly by drone (ledger code DRN) instead of the classic sleigh.
 
-DEL-42 is done on branch `day09-trial1` in two local commits. Nothing is pushed, and all 15 tests pass.
+DEL-42 is done on branch `day09-trial1` in two commits, pushed to the fork, and all 15 tests pass.
 
 ## Commits
 
