@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+done: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -424,3 +424,53 @@ la condition exprès, plutôt que d’attendre qu’elle revienne.
 
 Devant un rapport de bug, me demander qui d’autre peut être touché de la même manière, et l’écrire en test avant de
 corriger.
+
+## Jour 09 : Le harnais de livraison
+
+_Un harnais, c’est le savoir de l’équipe trié : donner à votre agent ce qu’il ne trouve pas dans le code, laisser de
+côté ce qu’il trouve déjà_
+
+### Qu’est-ce qui vous a surpris ?
+
+L’essai nu avait déjà le bon code. Sans rien savoir de l’équipe, l’agent a gardé les couriers multiples, le magic truck
+en dernier et les codes du registre, et il a même figé toute la nuit dans un golden master. Ce qui lui manquait était
+hors du code : il avait senti que « quelqu’un » devait être prévenu, sans savoir qui.
+
+L’autre surprise : l’essai avec harnais a perdu ce golden master. Il n’a testé que les limites que je lui avais écrites
+(Kiruna, 999 g). Le golden master étant fait à l’essai nu, je ne l’avais pas re-mentionné. En lui disant quoi regarder,
+je l’ai peut-être poussé à ne plus regarder le reste. Et ma ligne « un commit par étape verte » n’a rien changé du tout.
+
+| | Essai 1 (nu) | Essai 2 (harnais) |
+|---|---|---|
+| Qui prévenir | « quelqu’un », sans savoir qui | Comet, #reindeer-stable, avant le 22 décembre, avec le pourquoi |
+| Ticket | — | lu : 999 g au plus, Kiruna |
+| `IsNear()` | écart vu, « someone should decide » | ni utilisée ni modifiée, avec la décision citée |
+| Vocabulaire | `FitsInADrone` | `IsLightParcel`, le mot du glossaire |
+| Couriers multiples, truck en dernier | respectés | toujours respectés : le tri tient |
+| Golden master | toute la nuit figée | seulement les limites écrites |
+| Commits | test, puis un gros `feat` | pareil |
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Trouvé ou deviné.** Mon critère de tri : pas « l’agent a-t-il eu juste ? », mais « a-t-il trouvé ou deviné ? ».
+  « Parcel » n’était pas dans le glossaire, et l’agent avait deviné qu’un cadeau numérique n’en est pas un.
+- **Ce qu’il trouve seul reste dehors.** L’`AGENTS.md` de l’automne, évidemment, mais aussi « un cadeau peut prendre
+  plusieurs couriers » : l’essai nu l’avait respecté tout seul, et le code et ses tests le protègent déjà. Ajouter ce
+  qu’il sait déjà ne change rien, et brouille la comparaison.
+- **Le fonctionnement de l’agent n’est pas la connaissance métier.** Novice sur les harnais, je me demandais si tout
+  devait aller dans le `CLAUDE.md`. Non : les mots vont dans le glossaire, le langage ubiquitaire ; les décisions et
+  leur pourquoi dans `docs/decisions.md` ; les critères du ticket dans un fichier ticket, puis dans les tests. Le
+  `CLAUDE.md` garde le mode de fonctionnement, en deux lignes, et pointe vers le reste. Un humain qui arrive trouve la
+  même chose.
+- **Un prompt imposé n’empêche pas d’enrichir le dépôt.** Le prompt nomme DEL-42 : un fichier `docs/tickets/DEL-42.md`
+  et une ligne dans le `CLAUDE.md` suffisent pour que l’agent le lise.
+- **La ligne qui a le plus changé les choses**, dans le `CLAUDE.md` : « End your report with what a person still has to
+  do outside the code: who must hear about the change, where, and by when. » Elle servira au prochain ticket : elle ne
+  parle ni de drones ni de `DRN`.
+- **Ce que l’agent fait seul une fois n’est pas acquis.** Le golden master de l’essai nu n’est pas revenu.
+
+### Que ferez-vous autrement lundi ?
+
+Laisser l’agent travailler d’abord sans instructions, puis lire son rapport : ce qu’il a deviné et ce qu’il ne pouvait
+pas savoir, c’est ça qui va dans le harnais. Et si un bon réflexe qu’il a eu seul compte pour moi, comme le golden
+master, l’écrire aussi.
