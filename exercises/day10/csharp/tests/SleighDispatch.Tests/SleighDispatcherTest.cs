@@ -1,0 +1,72 @@
+using NSubstitute;
+
+namespace ChristmasTown.SleighDispatch.Tests;
+
+public class SleighDispatcherTest
+{
+    private readonly IWeatherStation _weather = Substitute.For<IWeatherStation>();
+    private readonly IFlightControl _control = Substitute.For<IFlightControl>();
+    private readonly IDepartureBoard _board = Substitute.For<IDepartureBoard>();
+    private readonly SleighDispatcher _dispatcher;
+
+    public SleighDispatcherTest()
+    {
+        _weather.ForecastFor(Arg.Any<Route>()).Returns(Forecast.Clear());
+        _control.Clear(Arg.Any<string>(), Arg.Any<Route>()).Returns(true);
+        _dispatcher = new SleighDispatcher(_weather, _control, _board);
+    }
+
+    [Fact]
+    public void Dispatches_a_ready_sleigh_and_announces_it()
+    {
+        var sleigh = new Sleigh("RUDOLPH-1", 300, 9, Route.NorthAtlantic);
+
+        Assert.True(_dispatcher.Dispatch(sleigh));
+
+        _weather.Received().ForecastFor(Arg.Any<Route>());
+        _control.Received().Clear(Arg.Any<string>(), Arg.Any<Route>());
+        _board.Received().Announce(Arg.Any<string>(), Arg.Any<Route>());
+    }
+
+    [Fact]
+    public void Grounds_an_overloaded_sleigh()
+    {
+        var sleigh = new Sleigh("DASHER-2", 5_000, 9, Route.NorthAtlantic);
+
+        Assert.False(_dispatcher.Dispatch(sleigh));
+
+        _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
+    }
+
+    [Fact]
+    public void Grounds_a_sleigh_in_a_storm()
+    {
+        _weather.ForecastFor(Arg.Any<Route>()).Returns(Forecast.Storm());
+        var sleigh = new Sleigh("COMET-3", 300, 9, Route.ArcticCircle);
+
+        Assert.False(_dispatcher.Dispatch(sleigh));
+
+        _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
+    }
+
+    [Fact]
+    public void Flies_through_fog()
+    {
+        _weather.ForecastFor(Arg.Any<Route>()).Returns(Forecast.Fog());
+        var sleigh = new Sleigh("VIXEN-4", 300, 10, Route.SouthPacific);
+
+        Assert.True(_dispatcher.Dispatch(sleigh));
+
+        _board.Received().Announce(Arg.Any<string>(), Arg.Any<Route>());
+    }
+
+    [Fact]
+    public void Grounds_a_sleigh_short_of_reindeer()
+    {
+        var sleigh = new Sleigh("CUPID-5", 300, 3, Route.NorthAtlantic);
+
+        Assert.False(_dispatcher.Dispatch(sleigh));
+
+        _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
+    }
+}

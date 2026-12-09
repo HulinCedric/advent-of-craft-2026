@@ -22,5 +22,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **07** | **[Pair with an agent](day07/README_EN.md)**<br><sub>🎯 pair up with your AI agent</sub> | Pair with an agent: explicit driver and navigator roles, one shared rule written down as a skill | `AI Mindset` `Agentic Engineering` | 🤖 With AI<br>⏱️ 25 min |
 | **08** | **[No red test, no bounty](day08/README_EN.md)**<br><sub>🎯 claim bounties with red tests</sub> | A bug is handled once a test has made it fail, for the right reason, before the fix | `Debugging` | 🔀 AI optional<br>⏱️ 40 min |
 | **09** | **[The Delivery Harness](day09/README_EN.md)**<br><sub>🎯 give your agent the team's rules</sub> | A harness is curated team knowledge: give your agent what it can't find in the code, leave out what it already finds | `Agentic Engineering` | 🤖 With AI<br>⏱️ 35 min |
+| **10** | **[The changes nobody noticed](day10/README_EN.md)**<br><sub>🎯 track your tests' blind spots</sub> | Coverage tells you which lines ran. Mutation, by the tool and by hand, shows your tests' blind spots. | `Testing` | ✋ Without AI<br>⏱️ 30 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>
