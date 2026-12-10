@@ -30,5 +30,6 @@ A day, in four commands:
 - **Read before you install.** Each skill is one short text file, with no scripts and nothing downloaded. Read them
   before installing: a skill is text your assistant obeys, so you should know what it says.
 - **Earned skills.** Some days add a skill to the kit once their solution is out. Mark the day as done on your
-  dashboard to earn it: `/pair-with-agent` comes with day 7, to compare with the one you wrote that day.
+  dashboard to earn it: the rack of earned skills shows which day hides one. They build on each other, and a skill can
+  grow when a later day deepens its lesson.
 - **They're yours.** Change the wording, drop the ones you don't like, write your own.

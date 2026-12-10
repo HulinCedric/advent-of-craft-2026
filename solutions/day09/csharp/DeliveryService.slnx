@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/XmasTown.Delivery/XmasTown.Delivery.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/XmasTown.Delivery.Tests/XmasTown.Delivery.Tests.csproj" />
+  </Folder>
+</Solution>
