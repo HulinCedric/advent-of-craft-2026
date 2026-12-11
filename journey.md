@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+done: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -474,3 +474,48 @@ je l’ai peut-être poussé à ne plus regarder le reste. Et ma ligne « un com
 Laisser l’agent travailler d’abord sans instructions, puis lire son rapport : ce qu’il a deviné et ce qu’il ne pouvait
 pas savoir, c’est ça qui va dans le harnais. Et si un bon réflexe qu’il a eu seul compte pour moi, comme le golden
 master, l’écrire aussi.
+
+## Jour 10 : Les changements que personne n’a vus
+
+_La couverture dit quelles lignes ont tourné. La mutation, par l’outil et à la main, montre les angles morts de vos
+tests._
+
+### Qu’est-ce qui vous a surpris ?
+
+Une suite verte, chaque ligne couverte, et pourtant cinq mutants survivaient. La couverture dit qu’une ligne a tourné,
+pas qu’un test regarde ce qu’elle fait.
+
+Et une fois le score de l’outil parfait, il restait encore vingt mutants à tuer à la main. L’outil ne mute que ce
+qu’il sait muter.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Tester sur la limite.** 1 200 kg passe, 1 201 non ; 8 rennes suffisent par temps clair, pas 7 ; 9 dans le
+  brouillard, pas 8. Un test loin de la limite (10 rennes dans le brouillard) passe quelle que soit la règle.
+- **Trianguler.** Un second exemple, avec un autre traîneau et une autre route, tue le mutant qui aurait codé la valeur
+  en dur.
+- **Des valeurs littérales, pas les constantes de production.** Mes tests écrivent 8 et 9, pas `MinReindeer` et
+  `MinReindeer + 1`. Un test qui réutilise la constante suit le code quand la règle change, et le mutant « 7 rennes
+  minimum » aurait survécu. Sur Discord, l’argument est revenu : si la constante change, on veut que les tests cassent,
+  parce qu’une règle métier a changé. Un compromis proposé : un seul test vérifie la valeur explicitement, les autres
+  combinent avec la constante.
+- **Un mutant par commit.** Chaque commit dit quel mutant il tue. Un test qui n’en tue aucun est redondant : je l’ai
+  retiré.
+- **Ce que les outils de mutation ne vérifient pas.** Ils changent des opérateurs, des conditions, des valeurs. Ils ne
+  changent pas les échanges avec les collaborateurs, et c’est là qu’étaient la plupart de mes angles morts :
+  - **les arguments envoyés**, quand le mock accepte n’importe quoi (`Arg.Any`) ;
+  - **ce que les mocks répondent** : une tour de contrôle qui dit toujours oui cache le cas du refus ;
+  - **le nombre d’appels** : `Received()` veut dire « au moins une fois », une annonce peut partir deux fois ;
+  - **les appels qui ne devraient pas avoir lieu** : déplacer l’appel à la tour de contrôle ou à la météo avant une
+    vérification, et un traîneau refusé les dérange quand même ;
+  - **les combinaisons d’états** : une tempête avec du brouillard ;
+  - **les mutants équivalents** : vérifier la tempête après les rennes, ou écrire `9` au lieu de `MinReindeer + 1`. Le
+    comportement ne change pas, aucun test ne peut les voir.
+- **Le domaine plutôt que le type.** `Forecast` permet une tempête avec du brouillard, mais le domaine n’expose que
+  `Clear()`, `Storm()` et `Fog()`. J’ai choisi de rester sur ces cas, et de laisser ce mutant vivant.
+
+### Que ferez-vous autrement lundi ?
+
+Ne plus croire un rapport de couverture : pour chaque test, me demander ce qu’il verrait si la ligne changeait. Et
+après un score de mutation, essayer à la main ce que l’outil ne fait pas : un doublon, un appel déplacé, un mock qui
+dit non.
