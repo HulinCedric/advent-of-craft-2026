@@ -35,6 +35,7 @@ public class SleighDispatcherTest
 
         Assert.False(_dispatcher.Dispatch(sleigh));
 
+        _weather.DidNotReceive().ForecastFor(Arg.Any<Route>());
         _control.DidNotReceive().Clear(Arg.Any<string>(), Arg.Any<Route>());
         _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
     }
