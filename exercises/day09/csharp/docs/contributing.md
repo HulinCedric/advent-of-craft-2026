@@ -18,4 +18,5 @@ Examples: `test(planner): pin the deliveries of the night`, `refactor(gift): tur
 dotnet test
 ```
 
-Green before every commit.
+Green before every commit, and a commit for every green step: the Reindeer Stable replays our history step by step,
+and a big commit is a night nobody can read.

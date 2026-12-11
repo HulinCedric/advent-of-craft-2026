@@ -31,6 +31,10 @@ public class DeliveryPlanner
                     {
                         _ledger.Record(gift, DeliveryManagerHelper.CodeFor(DeliveryManagerHelper.MAGIC_SLEIGH));
                     }
+                    else if (DeliveryManagerHelper.IsLightParcel(gift))
+                    {
+                        _ledger.Record(gift, DeliveryManagerHelper.CodeFor(DeliveryManagerHelper.DRONE));
+                    }
                     else
                     {
                         _ledger.Record(gift, DeliveryManagerHelper.CodeFor(DeliveryManagerHelper.CLASSIC_SLEIGH));
