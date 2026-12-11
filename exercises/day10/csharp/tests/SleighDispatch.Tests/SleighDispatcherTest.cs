@@ -23,7 +23,7 @@ public class SleighDispatcherTest
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
-        _weather.Received().ForecastFor(Route.NorthAtlantic);
+        _weather.Received(1).ForecastFor(Route.NorthAtlantic);
         _control.Received(1).Clear("RUDOLPH-1", Route.NorthAtlantic);
         _board.Received(1).Announce("RUDOLPH-1", Route.NorthAtlantic);
     }
