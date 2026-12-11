@@ -82,4 +82,13 @@ public class SleighDispatcherTest
 
         _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
     }
+    
+    [Fact]
+    public void Grounds_a_sleigh_when_flight_control_denies_clearance()
+    {
+        _control.Clear(Arg.Any<string>(), Arg.Any<Route>()).Returns(false);
+        var sleigh = new Sleigh("RUDOLPH-1", 1200, 8, Route.NorthAtlantic);
+
+        Assert.False(_dispatcher.Dispatch(sleigh));
+    }
 }
