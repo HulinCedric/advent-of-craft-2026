@@ -25,7 +25,7 @@ public class SleighDispatcherTest
 
         _weather.Received().ForecastFor(Arg.Any<Route>());
         _control.Received().Clear(Arg.Any<string>(), Arg.Any<Route>());
-        _board.Received().Announce(Arg.Any<string>(), Arg.Any<Route>());
+        _board.Received().Announce("RUDOLPH-1", Arg.Any<Route>());
     }
 
     [Fact]
