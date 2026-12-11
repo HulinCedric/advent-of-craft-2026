@@ -82,6 +82,7 @@ public class SleighDispatcherTest
 
         Assert.False(_dispatcher.Dispatch(sleigh));
 
+        _control.DidNotReceive().Clear(Arg.Any<string>(), Arg.Any<Route>());
         _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
     }
     
