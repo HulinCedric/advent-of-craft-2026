@@ -19,7 +19,7 @@ public class SleighDispatcherTest
     [Fact]
     public void Dispatches_a_ready_sleigh_and_announces_it()
     {
-        var sleigh = new Sleigh("RUDOLPH-1", 1200, 9, Route.NorthAtlantic);
+        var sleigh = new Sleigh("RUDOLPH-1", 1200, 8, Route.NorthAtlantic);
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
