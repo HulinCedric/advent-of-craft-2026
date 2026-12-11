@@ -53,7 +53,7 @@ public class SleighDispatcherTest
     public void Flies_through_fog()
     {
         _weather.ForecastFor(Arg.Any<Route>()).Returns(Forecast.Fog());
-        var sleigh = new Sleigh("VIXEN-4", 300, 10, Route.SouthPacific);
+        var sleigh = new Sleigh("VIXEN-4", 300, 9, Route.SouthPacific);
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
