@@ -90,5 +90,7 @@ public class SleighDispatcherTest
         var sleigh = new Sleigh("RUDOLPH-1", 1200, 8, Route.NorthAtlantic);
 
         Assert.False(_dispatcher.Dispatch(sleigh));
+
+        _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
     }
 }
