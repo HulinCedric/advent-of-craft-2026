@@ -19,7 +19,7 @@ public class SleighDispatcherTest
     [Fact]
     public void Dispatches_a_ready_sleigh_and_announces_it()
     {
-        var sleigh = new Sleigh("RUDOLPH-1", 300, 9, Route.NorthAtlantic);
+        var sleigh = new Sleigh("RUDOLPH-1", 1200, 9, Route.NorthAtlantic);
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
@@ -31,7 +31,7 @@ public class SleighDispatcherTest
     [Fact]
     public void Grounds_an_overloaded_sleigh()
     {
-        var sleigh = new Sleigh("DASHER-2", 5_000, 9, Route.NorthAtlantic);
+        var sleigh = new Sleigh("DASHER-2", 1_201, 9, Route.NorthAtlantic);
 
         Assert.False(_dispatcher.Dispatch(sleigh));
 
