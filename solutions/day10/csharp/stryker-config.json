@@ -1,0 +1,8 @@
+{
+  "stryker-config": {
+    "solution": "SleighDispatch.slnx",
+    "project": "SleighDispatch.csproj",
+    "mutate": ["**/SleighDispatcher.cs"],
+    "reporters": ["progress", "cleartexttree", "html"]
+  }
+}

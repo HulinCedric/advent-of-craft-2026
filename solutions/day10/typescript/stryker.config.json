@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "mutate": ["src/sleighDispatcher.ts"],
+  "reporters": ["progress", "clear-text", "html", "json"],
+  "thresholds": { "high": 100, "low": 80 }
+}
