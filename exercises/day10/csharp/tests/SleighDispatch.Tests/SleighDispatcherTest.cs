@@ -57,7 +57,7 @@ public class SleighDispatcherTest
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
-        _board.Received().Announce(Arg.Any<string>(), Arg.Any<Route>());
+        _board.Received().Announce(Arg.Any<string>(), Route.SouthPacific);
     }
     
     [Fact]
