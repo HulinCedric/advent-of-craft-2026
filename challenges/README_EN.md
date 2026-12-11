@@ -24,5 +24,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **09** | **[The Delivery Harness](day09/README_EN.md)**<br><sub>🎯 give your agent the team's rules</sub> | A harness is curated team knowledge: give your agent what it can't find in the code, leave out what it already finds | `Agentic Engineering` | 🤖 With AI<br>⏱️ 35 min |
 | **10** | **[The changes nobody noticed](day10/README_EN.md)**<br><sub>🎯 track your tests' blind spots</sub> | Coverage tells you which lines ran. Mutation, by the tool and by hand, shows your tests' blind spots. | `Testing` | ✋ Without AI<br>⏱️ 30 min |
 | **11** | **[Elf Payroll](day11/README_EN.md)**<br><sub>🎯 fix the elf payroll</sub> | When a flag fights the change, go WET, read the flat code, then re-abstract | `AI Mindset` `Refactoring` | 🤖 With AI<br>⏱️ 40 min |
+| **12** | **[Santa's Workshop Credit Bureau](day12/README_EN.md)**<br><sub>🎯 fix the bureau's decisions</sub> | Let one failing test set the scope of the next change, whoever writes the code. | `AI Mindset` `Testing` | 🔀 AI optional<br>⏱️ 30 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>

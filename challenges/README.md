@@ -24,5 +24,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **09** | **[Le harnais de livraison](day09/README.md)**<br><sub>🎯 donner à votre agent les règles de l'équipe</sub> | Un harnais, c'est le savoir de l'équipe trié : donner à votre agent ce qu'il ne trouve pas dans le code, laisser de côté ce qu'il trouve déjà | `Agentic Engineering` | 🤖 Avec IA<br>⏱️ 35 min |
 | **10** | **[Les changements que personne n'a vus](day10/README.md)**<br><sub>🎯 traquez les angles morts des tests</sub> | La couverture dit quelles lignes ont tourné. La mutation, par l'outil et à la main, montre les angles morts de vos tests. | `Testing` | ✋ Sans IA<br>⏱️ 30 min |
 | **11** | **[La paie des elfes](day11/README.md)**<br><sub>🎯 réparer la paie des elfes</sub> | Quand un flag résiste au changement, passer en WET, lire le code à plat, puis ré-abstraire | `AI Mindset` `Refactoring` | 🤖 Avec IA<br>⏱️ 40 min |
+| **12** | **[Le bureau de crédit de l'atelier du Père Noël](day12/README.md)**<br><sub>🎯 corrigez les décisions du bureau</sub> | Laissez un test rouge délimiter le prochain changement, que vous écriviez le code ou que votre agent s'en charge. | `AI Mindset` `Testing` | 🔀 IA facultative<br>⏱️ 30 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>
