@@ -57,6 +57,7 @@ public class SleighDispatcherTest
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
+        _weather.Received().ForecastFor(Route.SouthPacific);
         _control.Received().Clear("VIXEN-4", Route.SouthPacific);
         _board.Received().Announce("VIXEN-4", Route.SouthPacific);
     }
