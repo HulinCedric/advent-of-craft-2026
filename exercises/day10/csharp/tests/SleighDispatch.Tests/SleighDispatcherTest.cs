@@ -59,6 +59,17 @@ public class SleighDispatcherTest
 
         _board.Received().Announce(Arg.Any<string>(), Arg.Any<Route>());
     }
+    
+    [Fact]
+    public void Grounds_a_sleigh_short_of_reindeer_in_fog()
+    {
+        _weather.ForecastFor(Arg.Any<Route>()).Returns(Forecast.Fog());
+        var sleigh = new Sleigh("VIXEN-4", 300, 7, Route.SouthPacific);
+
+        Assert.False(_dispatcher.Dispatch(sleigh));
+       
+        _board.DidNotReceive().Announce(Arg.Any<string>(), Arg.Any<Route>());
+    }
 
     [Fact]
     public void Grounds_a_sleigh_short_of_reindeer()
