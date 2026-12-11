@@ -57,7 +57,7 @@ public class SleighDispatcherTest
 
         Assert.True(_dispatcher.Dispatch(sleigh));
 
-        _control.Received().Clear("VIXEN-4", Arg.Any<Route>());
+        _control.Received().Clear("VIXEN-4", Route.SouthPacific);
         _board.Received().Announce("VIXEN-4", Route.SouthPacific);
     }
     
