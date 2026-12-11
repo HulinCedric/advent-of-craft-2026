@@ -25,7 +25,7 @@ public class SleighDispatcherTest
 
         _weather.Received().ForecastFor(Route.NorthAtlantic);
         _control.Received().Clear("RUDOLPH-1", Route.NorthAtlantic);
-        _board.Received().Announce("RUDOLPH-1", Route.NorthAtlantic);
+        _board.Received(1).Announce("RUDOLPH-1", Route.NorthAtlantic);
     }
 
     [Fact]
