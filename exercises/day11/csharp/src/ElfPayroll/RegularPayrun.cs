@@ -1,12 +1,12 @@
 namespace ChristmasTown.Payroll;
 
-public abstract class RegularPayrun : Payrun
+internal sealed class RegularPayrun(WorkCalendar calendar, Func<Elf, double> rate) : IPayrun
 {
-    protected sealed override void CheckPrerequisites(Elf elf)
+    public Pay Run(Elf elf, Week week)
     {
         Refuse.WithoutAValidContract(elf);
         Refuse.AboveTheWeeklyCap(elf);
-    }
 
-    protected sealed override string Label => Pay.Regular;
+        return Pay.For(elf, week, calendar.HoursWorked(elf), rate(elf), Pay.Regular);
+    }
 }

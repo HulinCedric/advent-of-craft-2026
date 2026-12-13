@@ -1,13 +1,15 @@
 namespace ChristmasTown.Payroll;
 
 /// <summary>Weekly run during the peak season (November and December).</summary>
-public class PeakSeasonPayrun : RegularPayrun
+public class PeakSeasonPayrun : IPayrun
 {
     private const double SeasonalBonus = 1.1;
 
-    protected override WorkCalendar Calendar => WorkCalendar.Peak();
+    private readonly RegularPayrun _run = new(WorkCalendar.Peak(), Rate);
 
-    protected override double Rate(Elf elf)
+    public Pay Run(Elf elf, Week week) => _run.Run(elf, week);
+
+    private static double Rate(Elf elf)
     {
         var rate = elf.BaseRate * SeasonalBonus;
         if (elf.WorksNights)
