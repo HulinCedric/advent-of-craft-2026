@@ -1,23 +1,12 @@
 namespace ChristmasTown.Payroll;
 
-internal abstract class RegularRules : IPayRules
+internal abstract class RegularRules : PayRules
 {
-    public Pay PayFor(Elf elf, Week week)
-    {
-        CheckPrerequisites(elf);
-
-        return Pay.For(elf, week, Calendar.HoursWorked(elf), Rate(elf), Label);
-    }
-
-    private static void CheckPrerequisites(Elf elf)
+    protected sealed override void CheckPrerequisites(Elf elf)
     {
         Refuse.WithoutAValidContract(elf);
         Refuse.AboveTheWeeklyCap(elf);
     }
 
-    protected abstract WorkCalendar Calendar { get; }
-
-    protected abstract double Rate(Elf elf);
-
-    private static string Label => Pay.Regular;
+    protected sealed override string Label => Pay.Regular;
 }
