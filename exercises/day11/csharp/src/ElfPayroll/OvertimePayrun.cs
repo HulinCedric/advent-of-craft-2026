@@ -5,7 +5,7 @@ public class OvertimePayrun : IPayrun
 {
     public Pay Run(Elf elf, Week week)
     {
-        PayCalculator.CheckContract(elf);
+        Refuse.WithoutAValidContract(elf);
         var hours = WorkCalendar.Workshop().HoursWorked(elf);
         var rate = elf.BaseRate * (elf.WorksNights ? 2.0 : 1.5);
         return Pay.For(elf, week, hours, rate, "OT");

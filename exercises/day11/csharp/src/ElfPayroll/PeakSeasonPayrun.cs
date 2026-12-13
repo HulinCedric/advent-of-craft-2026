@@ -5,8 +5,8 @@ public class PeakSeasonPayrun : IPayrun
 {
     public Pay Run(Elf elf, Week week)
     {
-        PayCalculator.CheckContract(elf);
-        PayCalculator.CheckWeeklyCap(elf);
+        Refuse.WithoutAValidContract(elf);
+        Refuse.AboveTheWeeklyCap(elf);
         var hours = WorkCalendar.Peak().HoursWorked(elf);
         var rate = elf.BaseRate * 1.1;
         if (elf.WorksNights)

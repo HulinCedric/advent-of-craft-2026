@@ -5,8 +5,8 @@ public class StandardPayrun : IPayrun
 {
     public Pay Run(Elf elf, Week week)
     {
-        PayCalculator.CheckContract(elf);
-        PayCalculator.CheckWeeklyCap(elf);
+        Refuse.WithoutAValidContract(elf);
+        Refuse.AboveTheWeeklyCap(elf);
         var hours = WorkCalendar.Standard().HoursWorked(elf);
         return Pay.For(elf, week, hours, elf.BaseRate, "REG");
     }

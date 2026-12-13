@@ -5,8 +5,8 @@ public class NightShiftPayrun : IPayrun
 {
     public Pay Run(Elf elf, Week week)
     {
-        PayCalculator.CheckContract(elf);
-        PayCalculator.CheckWeeklyCap(elf);
+        Refuse.WithoutAValidContract(elf);
+        Refuse.AboveTheWeeklyCap(elf);
         var hours = WorkCalendar.Standard().HoursWorked(elf);
         var rate = elf.BaseRate + 0.8;
         return Pay.For(elf, week, hours, rate, "REG");
