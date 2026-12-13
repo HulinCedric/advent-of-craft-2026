@@ -36,7 +36,7 @@ public class PayrollGoldenMasterTests
         }
         catch (Exception refused)
         {
-            return "REFUSED " + refused.Message;
+            return $"REFUSED {refused.GetType().Name}: {refused.Message}";
         }
     }
 
