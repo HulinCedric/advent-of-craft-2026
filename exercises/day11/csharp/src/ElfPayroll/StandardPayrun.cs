@@ -1,13 +1,17 @@
 namespace ChristmasTown.Payroll;
 
 /// <summary>Regular weekly run for the day-shift elves.</summary>
-public class StandardPayrun : IPayrun
+public class StandardPayrun : Payrun
 {
-    public Pay Run(Elf elf, Week week)
+    protected override void CheckPrerequisites(Elf elf)
     {
         Refuse.WithoutAValidContract(elf);
         Refuse.AboveTheWeeklyCap(elf);
-        var hours = WorkCalendar.Standard().HoursWorked(elf);
-        return Pay.For(elf, week, hours, elf.BaseRate, Pay.Regular);
     }
+
+    protected override WorkCalendar Calendar => WorkCalendar.Standard();
+
+    protected override double Rate(Elf elf) => elf.BaseRate;
+
+    protected override string Label => Pay.Regular;
 }
