@@ -13,6 +13,6 @@ public class PeakSeasonPayrun : IPayrun
         {
             rate += 0.8;
         }
-        return new Pay(elf.Id, week, PayCalculator.Round(hours * rate), "REG");
+        return Pay.For(elf, week, hours, rate, "REG");
     }
 }

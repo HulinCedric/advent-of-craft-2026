@@ -8,6 +8,6 @@ public class OvertimePayrun : IPayrun
         PayCalculator.CheckContract(elf);
         var hours = WorkCalendar.Workshop().HoursWorked(elf);
         var rate = elf.BaseRate * (elf.WorksNights ? 2.0 : 1.5);
-        return new Pay(elf.Id, week, PayCalculator.Round(hours * rate), "OT");
+        return Pay.For(elf, week, hours, rate, "OT");
     }
 }

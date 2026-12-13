@@ -19,6 +19,4 @@ public class PayCalculator
             throw new InvalidOperationException("Timesheet above weekly cap for " + e.Id);
         }
     }
-
-    internal static double Round(double amount) => Math.Floor(amount * 100.0 + 0.5) / 100.0;
 }
