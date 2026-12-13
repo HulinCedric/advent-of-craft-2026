@@ -565,6 +565,21 @@ d’abord demandé de changer le template.
   payruns réguliers, et l’étape du taux n’a toujours pas la semaine.
 - **Quand on ne sait pas, on n’abstrait pas.** Au vu de ma compréhension, je suis sans doute allé trop loin.
   « Duplication is far cheaper than the wrong abstraction » (Sandi Metz, _The Wrong Abstraction_).
+- **Ce que la solution m’a montré.** Elle s’arrête là où j’ai continué : les quatre payruns à plat, trois gardes
+  nommées (contrat, astreinte, plafond hebdomadaire), et aucune nouvelle abstraction, volontairement. Le bloc
+  d’astreinte y est écrit quatre fois, et c’est assumé.
+  - **Le coût s’est déplacé.** Chez moi, l’astreinte tient en un call-site, mais le +0,50 demande de changer le
+    template. Chez eux, l’astreinte est dupliquée, mais le +0,50 tient en une ligne par payrun régulier, la semaine
+    étant déjà là. Mon abstraction a rendu la règle suivante plus chère : c’était le piège.
+  - **Une autre lecture du ×2 / ×3.** Chez eux, le payrun standard paie toujours double et celui de nuit toujours
+    triple, comme le code d’origine qui décidait la nuit selon le payrun. Moi, je regarde l’elfe partout. La différence
+    ne se voit que pour des combinaisons que personne n’exécute, mais mon golden master, qui passe chaque elfe dans
+    chaque payrun, fige mon interprétation.
+  - **Un golden master plus simple.** Ils n’ont pas deviné le dispatch qui me manquait : ils ont gardé les groupes du
+    roster (elfes de jour, de nuit, grosses feuilles de temps), qui en sont l’indice, et ajouté les elfes de nuit en
+    haute saison.
+  - **Bien utiliser l’IA**, selon leur récap, c’est aussi ne pas la laisser transformer le code à plat en nouvelle
+    abstraction dans la foulée. C’est exactement là que ma session s’est écartée.
 
 ### Que ferez-vous autrement lundi ?
 
