@@ -8,7 +8,7 @@ public abstract class Payrun : IPayrun
 
     private protected Payrun(IPayRules rules)
     {
-        _rules = rules;
+        _rules = new OnCallOnChristmasEve(rules);
     }
 
     public Pay Run(Elf elf, Week week) => _rules.PayFor(elf, week);
