@@ -35,7 +35,7 @@ public class PayrollGoldenMasterTests
         try
         {
             var pay = payrun.Run(elf, week);
-            return string.Create(CultureInfo.InvariantCulture, $"{pay.Kind} {pay.Amount:F2}");
+            return string.Create(CultureInfo.InvariantCulture, $"{pay.Kind} {pay.Amount:R}");
         }
         catch (Exception refused)
         {
