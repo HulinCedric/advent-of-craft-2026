@@ -5,8 +5,8 @@ public abstract class Payrun : IPayrun
     public Pay Run(Elf elf, Week week)
     {
         CheckPrerequisites(elf);
-        var hours = Calendar.HoursWorked(elf);
-        return Pay.For(elf, week, hours, Rate(elf), Label);
+
+        return Pay.For(elf, week, Calendar.HoursWorked(elf), Rate(elf), Label);
     }
 
     protected abstract void CheckPrerequisites(Elf elf);
