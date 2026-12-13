@@ -1,9 +1,9 @@
 namespace ChristmasTown.Payroll;
 
 /// <summary>Pays the timesheets that the regular runs refuse because they are above the weekly cap.</summary>
-public class OvertimePayrun() : Payrun(new Overtime())
+public class OvertimePayrun() : Payrun(new OvertimeRules())
 {
-    private sealed class Overtime : IPayRules
+    private sealed class OvertimeRules : IPayRules
     {
         private const double DayOvertime = 1.5;
         private const double NightOvertime = 2.0;
