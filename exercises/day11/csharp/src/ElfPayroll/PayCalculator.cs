@@ -31,7 +31,7 @@ public class PayCalculator
         return new Pay(e.Id, w, Round(hours * rate), overtime ? "OT" : "REG");
     }
 
-    private void CheckContract(Elf e)
+    internal static void CheckContract(Elf e)
     {
         if (e.BaseRate <= 0)
         {
@@ -39,7 +39,7 @@ public class PayCalculator
         }
     }
 
-    private void CheckWeeklyCap(Elf e)
+    internal static void CheckWeeklyCap(Elf e)
     {
         if (e.LoggedHours > WeeklyCap)
         {
@@ -47,5 +47,5 @@ public class PayCalculator
         }
     }
 
-    private double Round(double amount) => Math.Floor(amount * 100.0 + 0.5) / 100.0;
+    internal static double Round(double amount) => Math.Floor(amount * 100.0 + 0.5) / 100.0;
 }
