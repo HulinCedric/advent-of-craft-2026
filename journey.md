@@ -1,7 +1,7 @@
 ---
 advent-of-craft: 2026
 stack: csharp
-done: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+done: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 ---
 
 # Mon parcours Advent of Craft 2026
@@ -519,3 +519,54 @@ qu’il sait muter.
 Ne plus croire un rapport de couverture : pour chaque test, me demander ce qu’il verrait si la ligne changeait. Et
 après un score de mutation, essayer à la main ce que l’outil ne fait pas : un doublon, un appel déplacé, un mock qui
 dit non.
+
+## Jour 11 : La paie des elfes
+
+_Quand un flag résiste au changement, passer en WET, lire le code à plat, puis ré-abstraire_
+
+### Qu’est-ce qui vous a surpris ?
+
+J’ai eu du mal avec celui-ci, je ne pensais pas. C’est ma compréhension du design qui m’a perturbé : il manque un
+élément qui choisit quel payrun paie quel elfe, et qui envoie aux heures sup un elfe refusé pour le plafond. La règle
+en dépend (« le payrun qui l’aurait normalement payé »), mais personne ne le joue dans le code. Mon golden master fait
+d’ailleurs passer chaque elfe par chaque payrun, faute de savoir lequel s’applique.
+
+L’autre surprise : une abstraction propre peut rendre la règle suivante plus chère. Mon premier template de payrun
+avait des étapes bien nommées, mais l’étape du taux ne recevait pas la semaine. Le +0,50 de la semaine de Noël aurait
+d’abord demandé de changer le template.
+
+### Qu’avez-vous appris, avec vos mots ?
+
+- **Écrire chaque payrun seul d’abord.** Sortir les quatre payruns de la méthode à flags, chacun lisible de haut en
+  bas, puis laisser émerger ce qu’ils partagent.
+- **Coûter peu, c’est changer peu.** Une connaissance doit être exprimée à un seul endroit. Mais le nombre d’endroits
+  ne suffit pas : la méthode à flags de départ était un seul endroit, et un endroit piégé. Un seul endroit par concept,
+  pas un seul endroit qui les mélange tous.
+- **Composer plutôt qu’hériter.** Je suis descendu d’un niveau : les décisions dans des `PayRules`, et un `Payrun` qui
+  les compose. L’héritage ne sert plus qu’au câblage et au template des règles.
+- **Un payrun n’est pas une règle.** Seuls les quatre payruns du métier sont des payruns ; ce qu’ils composent, ce sont
+  des règles. Les mêmes signatures ne font pas le même concept.
+- **Faire émerger l’astreinte dans son coin, puis la composer.** C’est une chaîne de responsabilité sans la machinerie :
+  elle prend l’elfe d’astreinte la semaine de Noël, sinon elle passe la main aux règles normales du payrun. Composée
+  dans `Payrun`, elle s’applique partout avec un seul call-site changé :
+
+  ```diff
+       private protected Payrun(IPayRules rules)
+       {
+  -        _rules = rules;
+  +        _rules = new OnCallOnChristmasEve(rules);
+       }
+  ```
+
+- **Refactorer d’abord, livrer ensuite.** J’ai retiré l’astreinte déjà livrée pour refactorer d’abord, puis je l’ai
+  réintroduite à la fin. C’est ce qui permet de compter les endroits touchés.
+- **Lisibilité et évolution indépendante, au prix d’une duplication.** J’ai retiré les règles régulières partagées :
+  chaque payrun écrit ses règles en entier et peut évoluer seul. Le prix est connu : le +0,50 toucherait les trois
+  payruns réguliers, et l’étape du taux n’a toujours pas la semaine.
+- **Quand on ne sait pas, on n’abstrait pas.** Au vu de ma compréhension, je suis sans doute allé trop loin.
+  « Duplication is far cheaper than the wrong abstraction » (Sandi Metz, _The Wrong Abstraction_).
+
+### Que ferez-vous autrement lundi ?
+
+Avant d’extraire une abstraction, écrire la règle suivante contre elle, sur papier : si elle ne rentre pas, ce n’est
+pas la bonne. Et tant que je ne comprends pas ce qui manque au design, garder la duplication.
