@@ -15,6 +15,6 @@ public class PeakSeasonPayrun : IPayrun
         {
             rate += Rates.NightDifferential;
         }
-        return Pay.For(elf, week, hours, rate, "REG");
+        return Pay.For(elf, week, hours, rate, Pay.Regular);
     }
 }

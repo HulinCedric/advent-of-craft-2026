@@ -8,6 +8,6 @@ public class StandardPayrun : IPayrun
         Refuse.WithoutAValidContract(elf);
         Refuse.AboveTheWeeklyCap(elf);
         var hours = WorkCalendar.Standard().HoursWorked(elf);
-        return Pay.For(elf, week, hours, elf.BaseRate, "REG");
+        return Pay.For(elf, week, hours, elf.BaseRate, Pay.Regular);
     }
 }

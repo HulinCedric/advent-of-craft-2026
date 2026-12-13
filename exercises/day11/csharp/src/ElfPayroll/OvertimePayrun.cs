@@ -11,6 +11,6 @@ public class OvertimePayrun : IPayrun
         Refuse.WithoutAValidContract(elf);
         var hours = WorkCalendar.Workshop().HoursWorked(elf);
         var rate = elf.BaseRate * (elf.WorksNights ? NightOvertime : DayOvertime);
-        return Pay.For(elf, week, hours, rate, "OT");
+        return Pay.For(elf, week, hours, rate, Pay.Overtime);
     }
 }
