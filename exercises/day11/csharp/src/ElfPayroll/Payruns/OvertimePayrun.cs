@@ -1,4 +1,6 @@
-namespace ChristmasTown.Payroll;
+using ChristmasTown.Payroll.Rules;
+
+namespace ChristmasTown.Payroll.Payruns;
 
 /// <summary>Pays the timesheets that the regular runs refuse because they are above the weekly cap.</summary>
 public class OvertimePayrun() : Payrun(new OvertimeRules())

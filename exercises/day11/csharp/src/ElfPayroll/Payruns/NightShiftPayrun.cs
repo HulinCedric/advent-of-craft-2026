@@ -1,4 +1,6 @@
-namespace ChristmasTown.Payroll;
+using ChristmasTown.Payroll.Rules;
+
+namespace ChristmasTown.Payroll.Payruns;
 
 /// <summary>Weekly run for the elves working nights, outside the peak season.</summary>
 public class NightShiftPayrun() : Payrun(new NightShiftRules())

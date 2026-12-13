@@ -1,4 +1,4 @@
-namespace ChristmasTown.Payroll;
+namespace ChristmasTown.Payroll.Payruns;
 
 public interface IPayrun
 {

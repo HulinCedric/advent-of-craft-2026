@@ -1,4 +1,6 @@
-namespace ChristmasTown.Payroll;
+using ChristmasTown.Payroll.Rules;
+
+namespace ChristmasTown.Payroll.Payruns;
 
 public abstract class Payrun : IPayrun
 {

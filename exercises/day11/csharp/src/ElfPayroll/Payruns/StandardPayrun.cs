@@ -1,4 +1,6 @@
-namespace ChristmasTown.Payroll;
+using ChristmasTown.Payroll.Rules;
+
+namespace ChristmasTown.Payroll.Payruns;
 
 /// <summary>Regular weekly run for the day-shift elves.</summary>
 public class StandardPayrun() : Payrun(new StandardRules())

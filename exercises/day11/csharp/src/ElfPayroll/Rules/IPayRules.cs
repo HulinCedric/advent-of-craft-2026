@@ -1,4 +1,4 @@
-namespace ChristmasTown.Payroll;
+namespace ChristmasTown.Payroll.Rules;
 
 internal interface IPayRules
 {

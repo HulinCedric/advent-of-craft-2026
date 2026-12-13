@@ -1,4 +1,6 @@
-namespace ChristmasTown.Payroll;
+using ChristmasTown.Payroll.Rules;
+
+namespace ChristmasTown.Payroll.Payruns;
 
 /// <summary>Weekly run during the peak season (November and December).</summary>
 public class PeakSeasonPayrun() : Payrun(new PeakSeasonRules())
