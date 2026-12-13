@@ -44,6 +44,11 @@ public class OnCallOnChristmasEveShould
             .Should().Throw<ArgumentException>();
 
     [Fact]
+    public void BeRefusedForTheContractBeforeTheRest() =>
+        _peakSeasonRun.Invoking(run => run.Run(AnElf().OnCall().AtBaseRate(0).WithRestOf(10), ChristmasWeek))
+            .Should().Throw<ArgumentException>();
+
+    [Fact]
     public void LeaveAnElfNotOnCallPaidAsBefore() =>
         _peakSeasonRun.Run(AnElf(), ChristmasWeek)
             .Should().Be(new Pay("e01", ChristmasWeek, 501.60, "REG"));
