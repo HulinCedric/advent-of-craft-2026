@@ -1,6 +1,13 @@
 namespace ChristmasTown.Payroll;
 
-public abstract class Payrun(IPayrun normalRun) : IPayrun
+public abstract class Payrun : IPayrun
 {
-    public Pay Run(Elf elf, Week week) => normalRun.Run(elf, week);
+    private readonly IPayRules _rules;
+
+    private protected Payrun(IPayRules rules)
+    {
+        _rules = rules;
+    }
+
+    public Pay Run(Elf elf, Week week) => _rules.PayFor(elf, week);
 }
