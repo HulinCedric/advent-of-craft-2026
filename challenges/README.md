@@ -26,5 +26,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **11** | **[La paie des elfes](day11/README.md)**<br><sub>🎯 réparer la paie des elfes</sub> | Quand un flag résiste au changement, passer en WET, lire le code à plat, puis ré-abstraire | `AI Mindset` `Refactoring` | 🤖 Avec IA<br>⏱️ 40 min |
 | **12** | **[Le bureau de crédit de l'atelier du Père Noël](day12/README.md)**<br><sub>🎯 corrigez les décisions du bureau</sub> | Laissez un test rouge délimiter le prochain changement, que vous écriviez le code ou que votre agent s'en charge. | `AI Mindset` `Testing` | 🔀 IA facultative<br>⏱️ 30 min |
 | **13** | **[Dasher peut-il repartir ?](day13/README.md)**<br><sub>🎯 comparez les revues, puis tranchez</sub> | Évaluez les constats de la revue au regard du ticket et du comportement réel du code. | `AI Mindset` | 🤖 Avec IA<br>⏱️ 20 min |
+| **14** | **[Le planificateur des rennes](day14/README.md)**<br><sub>🎯 simplifiez le code et les tests</sub> | YAGNI : le prochain elfe pourra-t-il retrouver chaque règle dans votre code et vos tests dès son premier jour ? | `Refactoring` `Design` | 🔀 IA facultative<br>⏱️ 30 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>

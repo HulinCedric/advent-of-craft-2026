@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ReindeerScheduling/ReindeerScheduling.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ReindeerScheduling.Tests/ReindeerScheduling.Tests.csproj" />
+  </Folder>
+</Solution>

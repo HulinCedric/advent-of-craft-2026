@@ -1,0 +1,10 @@
+=== Sleigh Formation ===
+  Position 1: Rudolph    (55.0 mph) [LEAD]
+  Position 2: Comet      (44.1 mph)
+  Position 3: Prancer    (43.2 mph)
+  Position 4: Dasher     (42.5 mph)
+  Position 5: Donner     (42.0 mph)
+  Position 6: Blitzen    (41.7 mph)
+  Position 7: Dancer     (41.0 mph)
+  Position 8: Cupid      (40.5 mph)
+  Position 9: Vixen      (39.8 mph)
