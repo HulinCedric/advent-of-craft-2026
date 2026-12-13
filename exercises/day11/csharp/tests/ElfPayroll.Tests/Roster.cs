@@ -16,6 +16,7 @@ internal static class Roster
     public static readonly Elf Frost = new("e08", "Frost", 0.00, 30, 12, false, false);
     public static readonly Elf Juniper = new("e09", "Juniper", 13.50, 48, 12, false, false);
     public static readonly Elf Clove = new("e10", "Clove", 13.50, 49, 12, false, false);
+    public static readonly Elf Ginger = new("e11", "Ginger", 12.50, 36.25, 12, false, false);
 
-    public static readonly IReadOnlyList<Elf> Everyone = [Pip, Tinsel, Jingle, Holly, Sprout, Bramble, Nutmeg, Frost, Juniper, Clove];
+    public static readonly IReadOnlyList<Elf> Everyone = [Pip, Tinsel, Jingle, Holly, Sprout, Bramble, Nutmeg, Frost, Juniper, Clove, Ginger];
 }
