@@ -1,14 +1,17 @@
 namespace ChristmasTown.Payroll;
 
 /// <summary>Weekly run for the elves working nights, outside the peak season.</summary>
-public class NightShiftPayrun : IPayrun
+public class NightShiftPayrun : Payrun
 {
-    public Pay Run(Elf elf, Week week)
+    protected override void CheckPrerequisites(Elf elf)
     {
         Refuse.WithoutAValidContract(elf);
         Refuse.AboveTheWeeklyCap(elf);
-        var hours = WorkCalendar.Standard().HoursWorked(elf);
-        var rate = elf.BaseRate + Rates.NightDifferential;
-        return Pay.For(elf, week, hours, rate, Pay.Regular);
     }
+
+    protected override WorkCalendar Calendar => WorkCalendar.Standard();
+
+    protected override double Rate(Elf elf) => elf.BaseRate + Rates.NightDifferential;
+
+    protected override string Label => Pay.Regular;
 }
