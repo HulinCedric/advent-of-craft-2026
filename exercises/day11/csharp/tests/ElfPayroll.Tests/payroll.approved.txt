@@ -2,16 +2,31 @@
 e01 REG 456.00
 e02 REG 580.00
 e03 REG 440.00
+e04 REG 468.00
+e05 REG 500.00
 e06 REFUSED Timesheet above weekly cap for e06
+e07 REFUSED Timesheet above weekly cap for e07
 # night shift
+e01 REG 486.40
+e02 REG 612.00
+e03 REG 472.00
 e04 REG 496.80
 e05 REG 532.00
+e06 REFUSED Timesheet above weekly cap for e06
 e07 REFUSED Timesheet above weekly cap for e07
 # peak season
 e01 REG 501.60
 e02 REG 638.00
 e03 REG 556.60
+e04 REG 543.60
+e05 REG 640.20
 e06 REFUSED Timesheet above weekly cap for e06
+e07 REFUSED Timesheet above weekly cap for e07
 # overtime
+e01 OT 684.00
+e02 OT 870.00
+e03 OT 759.00
+e04 OT 936.00
+e05 OT 1100.00
 e06 OT 1170.00
 e07 OT 1200.00

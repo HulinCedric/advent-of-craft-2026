@@ -11,10 +11,10 @@ public class PayrollGoldenMasterTests
     public void PayrunsKeepPayingTheSameWay()
     {
         var output = new StringBuilder();
-        Section(output, "standard", new StandardPayrun(), DayElves);
-        Section(output, "night shift", new NightShiftPayrun(), NightElves);
-        Section(output, "peak season", new PeakSeasonPayrun(), DayElves);
-        Section(output, "overtime", new OvertimePayrun(), HeavyTimesheets);
+        Section(output, "standard", new StandardPayrun(), Everyone);
+        Section(output, "night shift", new NightShiftPayrun(), Everyone);
+        Section(output, "peak season", new PeakSeasonPayrun(), Everyone);
+        Section(output, "overtime", new OvertimePayrun(), Everyone);
         Verify(output.ToString());
     }
 
