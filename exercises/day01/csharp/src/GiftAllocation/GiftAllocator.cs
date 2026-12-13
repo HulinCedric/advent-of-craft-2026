@@ -2,39 +2,35 @@ namespace ChristmasTown.Gifts;
 
 public class GiftAllocator
 {
-    // The mayor's office reads this for the annual report. Do not remove.
-    private static int _totalGifts = 0;
+    private const int BaseGift = 1;
 
-    public int Allocate(string childName, int age, bool nice)
+    // The mayor's office reads this total for its annual report.
+    private static readonly AnnualReport MayorsAnnualReport = new();
+
+    private readonly NiceListBonus _niceListBonus = new();
+    private readonly SafetyToy _safetyToy = new();
+    private readonly MayorsKidDouble _mayorsKidDouble = new();
+    private readonly HolidaySeasonBonus _holidaySeasonBonus = new();
+
+    private readonly AnnualReport _annualReport;
+
+    public GiftAllocator() : this(MayorsAnnualReport)
     {
-        int gifts = 1;
+    }
 
-        if (nice)
-        {
-            gifts += 2;
-        }
+    public GiftAllocator(AnnualReport annualReport) => _annualReport = annualReport;
 
-        // kids under 18 get a safety toy
-        if (age < 13)
-        {
-            gifts += 1;
-        }
+    public int Allocate(string childName, int age, bool nice) => Allocate(new Child(childName, age, nice));
 
-        // special handling
-        if (childName == "Timmy")
-        {
-            gifts = gifts * 2;
-        }
+    private int Allocate(Child child)
+    {
+        var gifts = (BaseGift + _niceListBonus.For(child) + _safetyToy.For(child))
+                    * _mayorsKidDouble.FactorFor(child)
+                    + _holidaySeasonBonus.For(child);
 
-        // temporary: remove after the holiday season
-        if (nice && age < 10)
-        {
-            gifts += 1;
-        }
-
-        _totalGifts += gifts;
+        _annualReport.Record(gifts);
         return gifts;
     }
 
-    public static int TotalGifts => _totalGifts;
+    public static int TotalGifts => MayorsAnnualReport.TotalGifts;
 }
