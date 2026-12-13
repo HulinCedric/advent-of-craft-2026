@@ -4,6 +4,7 @@ internal static class Roster
 {
     public static readonly Week PeakWeek = new(new DateOnly(2026, 12, 7));
     public static readonly Week ChristmasWeek = new(new DateOnly(2026, 12, 21));
+    public static readonly IReadOnlyList<Week> Weeks = [PeakWeek, ChristmasWeek];
 
     public static readonly Elf Pip = new("e01", "Pip", 12.00, 38, 14, false, false);
     public static readonly Elf Tinsel = new("e02", "Tinsel", 14.50, 40, 12, false, true);

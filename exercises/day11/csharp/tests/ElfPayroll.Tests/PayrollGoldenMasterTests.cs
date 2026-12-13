@@ -11,27 +11,30 @@ public class PayrollGoldenMasterTests
     public void PayrunsKeepPayingTheSameWay()
     {
         var output = new StringBuilder();
-        Section(output, "standard", new StandardPayrun(), Everyone);
-        Section(output, "night shift", new NightShiftPayrun(), Everyone);
-        Section(output, "peak season", new PeakSeasonPayrun(), Everyone);
-        Section(output, "overtime", new OvertimePayrun(), Everyone);
+        foreach (var week in Weeks)
+        {
+            Section(output, "standard", new StandardPayrun(), week, Everyone);
+            Section(output, "night shift", new NightShiftPayrun(), week, Everyone);
+            Section(output, "peak season", new PeakSeasonPayrun(), week, Everyone);
+            Section(output, "overtime", new OvertimePayrun(), week, Everyone);
+        }
         Verify(output.ToString());
     }
 
-    private static void Section(StringBuilder output, string title, IPayrun payrun, IEnumerable<Elf> elves)
+    private static void Section(StringBuilder output, string title, IPayrun payrun, Week week, IEnumerable<Elf> elves)
     {
-        output.Append("# ").Append(title).Append('\n');
+        output.Append("# ").Append(title).Append(", ").Append(week).Append('\n');
         foreach (var elf in elves)
         {
-            output.Append(elf.Id).Append(' ').Append(Render(payrun, elf)).Append('\n');
+            output.Append(elf.Id).Append(' ').Append(Render(payrun, elf, week)).Append('\n');
         }
     }
 
-    private static string Render(IPayrun payrun, Elf elf)
+    private static string Render(IPayrun payrun, Elf elf, Week week)
     {
         try
         {
-            var pay = payrun.Run(elf, PeakWeek);
+            var pay = payrun.Run(elf, week);
             return string.Create(CultureInfo.InvariantCulture, $"{pay.Kind} {pay.Amount:F2}");
         }
         catch (Exception refused)
