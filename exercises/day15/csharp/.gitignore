@@ -1,0 +1,11 @@
+bin/
+obj/
+TestResults/
+*.trx
+*.user
+*.received.*
+.vs/
+.idea/
+*.db
+*.db-shm
+*.db-wal

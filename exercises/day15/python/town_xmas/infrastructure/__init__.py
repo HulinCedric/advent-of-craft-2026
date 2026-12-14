@@ -1,0 +1,1 @@
+"""Secondary adapters and persistence."""

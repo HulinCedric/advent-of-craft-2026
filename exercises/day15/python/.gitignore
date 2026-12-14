@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.complexipy_cache/
+dist/
+*.received.*
+.idea/
+*.db

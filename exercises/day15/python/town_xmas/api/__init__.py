@@ -1,0 +1,1 @@
+"""HTTP primary adapters."""
