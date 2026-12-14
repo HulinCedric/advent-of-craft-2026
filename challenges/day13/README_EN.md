@@ -15,7 +15,7 @@ help during a review. No code to write: only reading and judging.
 **The actual requirement is simple:**
 > Review SonnyOat's pull request, then decide: approve it, or request changes.
 
-## Your Task (20 minutes)
+## Your Task (30 minutes)
 
 **Get the branch** → **Your review** → **Independent agent review** → **Compare and decide**
 
@@ -53,7 +53,7 @@ exactly on the limit?
 ## How to play
 
 1. **Open the code and start with your own review** before asking an agent for an independent one.
-2. **Do the challenge** in 20 minutes. Stop adding comments in time to compare the two reviews and decide whether
+2. **Do the challenge** in 30 minutes. Stop adding comments in time to compare the two reviews and decide whether
    to approve or request changes.
 3. **Post on [Discord](https://discord.gg/qEVTkqD4E)** your decision and one finding that mattered, with the evidence
    behind it. Share both reviews using the `git grep` line in your stack's README, or link to the two branches on your

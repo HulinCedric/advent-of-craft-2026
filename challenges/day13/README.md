@@ -15,7 +15,7 @@ comment un agent peut aider pendant une revue. Pas de code à écrire : seulemen
 **L'exigence est simple :**
 > Relisez la pull request de SonnyOat, puis décidez : l'approuver, ou demander des changements.
 
-## Votre mission (20 minutes)
+## Votre mission (30 minutes)
 
 **Récupérer la branche** → **Votre revue** → **Revue indépendante de l'agent** → **Comparer et décider**
 
@@ -53,7 +53,7 @@ limite ?
 ## Comment jouer
 
 1. **Ouvrez le code et commencez par votre propre revue** avant de demander une revue indépendante à un agent.
-2. **Faites le défi** en 20 minutes. Arrêtez d'ajouter des commentaires assez tôt pour comparer les deux revues et
+2. **Faites le défi** en 30 minutes. Arrêtez d'ajouter des commentaires assez tôt pour comparer les deux revues et
    décider si vous approuvez la pull request ou demandez des changements.
 3. **Postez sur [Discord](https://discord.gg/qEVTkqD4E)** votre décision et un constat qui a pesé dans la balance, en
    expliquant sur quoi il repose. Partagez les deux revues avec la commande `git grep` du README de votre stack, ou
