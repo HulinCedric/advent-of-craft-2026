@@ -1,0 +1,16 @@
+{
+  "name": "reindeer-scheduling",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

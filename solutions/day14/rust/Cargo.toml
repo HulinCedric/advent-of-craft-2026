@@ -1,0 +1,9 @@
+[package]
+name = "reindeer-scheduling"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "reindeer_scheduling"
+
+[dependencies]
