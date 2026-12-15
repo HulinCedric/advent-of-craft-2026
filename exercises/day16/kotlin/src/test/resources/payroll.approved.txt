@@ -1,0 +1,27 @@
+# standard
+e11 REG 456.00
+e12 REG 540.00
+e13 REG 220.00
+e14 REG 560.00
+e15 REFUSED Timesheet above weekly cap for e15
+# night shift
+e16 REG 505.40
+e17 REG 496.80
+e18 REG 512.00
+e19 REG 532.00
+e20 REG 552.00
+# peak season
+e11 REG 501.60
+e12 REG 653.40
+e13 REG 242.00
+e14 REG 616.00
+e15 REFUSED Timesheet above weekly cap for e15
+# peak season, night elves
+e16 REG 552.90
+e17 REG 543.60
+e18 REG 560.00
+e19 REG 611.10
+e20 REG 604.00
+# overtime
+e15 OT 1170.00
+e21 OT 1200.00
