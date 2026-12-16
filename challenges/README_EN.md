@@ -29,5 +29,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **14** | **[Reindeer Scheduling Service](day14/README_EN.md)**<br><sub>🎯 simplify the code and tests</sub> | YAGNI: Can the next elf find each rule in your code and tests on their first day? | `Refactoring` `Design` | 🔀 AI optional<br>⏱️ 30 min |
 | **15** | **[The valve in the wrong place](day15/README_EN.md)**<br><sub>🎯 trace the water distribution</sub> | An unclear port contract can let an adapter decide a business rule implicitly. | `Design` | 🔀 AI optional<br>⏱️ 30 min |
 | **16** | **[Elf Payroll, the union decides](day16/README_EN.md)**<br><sub>🎯 keep the union's promises</sub> | One rule, one home: in the scenarios, in the union's words, and in the code | `Testing` `Refactoring` | 🤖 With AI<br>⏱️ 40 min |
+| **17** | **[The Night Shift](day17/README_EN.md)**<br><sub>🎯 get Opustelius through the night</sub> | Reverse-engineer the rules behind a system and write them so a newcomer can find the one that explains what they see. | `Agentic Engineering` `Design` | 🤖 With AI<br>⏱️ 45 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>

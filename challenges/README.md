@@ -29,5 +29,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **14** | **[Le planificateur des rennes](day14/README.md)**<br><sub>🎯 simplifiez le code et les tests</sub> | YAGNI : le prochain elfe pourra-t-il retrouver chaque règle dans votre code et vos tests dès son premier jour ? | `Refactoring` `Design` | 🔀 IA facultative<br>⏱️ 30 min |
 | **15** | **[La vanne au mauvais endroit](day15/README.md)**<br><sub>🎯 suivez le trajet de l’eau</sub> | Un contrat de port imprécis peut laisser un adaptateur décider implicitement d’une règle métier. | `Design` | 🔀 IA facultative<br>⏱️ 30 min |
 | **16** | **[La paie des elfes, le syndicat tranche](day16/README.md)**<br><sub>🎯 tenir les promesses du syndicat</sub> | Une règle, un seul endroit : dans les scénarios, avec les mots du syndicat, et dans le code | `Testing` `Refactoring` | 🤖 Avec IA<br>⏱️ 40 min |
+| **17** | **[La relève](day17/README.md)**<br><sub>🎯 aidez Opustelius à tenir jusqu'au matin</sub> | Retrouver les règles de fonctionnement d'un système et les documenter pour qu'un nouveau venu puisse identifier celle qui explique ce qu'il observe. | `Agentic Engineering` `Design` | 🤖 Avec IA<br>⏱️ 45 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>
