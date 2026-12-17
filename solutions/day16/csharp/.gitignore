@@ -1,0 +1,13 @@
+bin/
+obj/
+TestResults/
+*.trx
+*.user
+*.received.*
+.vs/
+.idea/
+StrykerOutput/
+coverage.json
+
+# Reqnroll generated code-behind
+*.feature.cs

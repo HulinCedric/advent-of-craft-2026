@@ -1,0 +1,17 @@
+{
+  "name": "elf-payroll",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run && npm run acceptance",
+    "acceptance": "node --import tsx ./node_modules/@cucumber/cucumber/bin/cucumber.js"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@types/node": "^26.6.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.3"
+  }
+}

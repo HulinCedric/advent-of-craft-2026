@@ -1,0 +1,15 @@
+[package]
+name = "elf-payroll"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4"
+
+[dev-dependencies]
+cucumber = "0.21"
+futures = "0.3"
+
+[[test]]
+name = "christmas_week"
+harness = false
