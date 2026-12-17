@@ -30,5 +30,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **15** | **[La vanne au mauvais endroit](day15/README.md)**<br><sub>🎯 suivez le trajet de l’eau</sub> | Un contrat de port imprécis peut laisser un adaptateur décider implicitement d’une règle métier. | `Design` | 🔀 IA facultative<br>⏱️ 30 min |
 | **16** | **[La paie des elfes, le syndicat tranche](day16/README.md)**<br><sub>🎯 tenir les promesses du syndicat</sub> | Une règle, un seul endroit : dans les scénarios, avec les mots du syndicat, et dans le code | `Testing` `Refactoring` | 🤖 Avec IA<br>⏱️ 40 min |
 | **17** | **[La relève](day17/README.md)**<br><sub>🎯 aidez Opustelius à tenir jusqu'au matin</sub> | Retrouver les règles de fonctionnement d'un système et les documenter pour qu'un nouveau venu puisse identifier celle qui explique ce qu'il observe. | `Agentic Engineering` `Design` | 🤖 Avec IA<br>⏱️ 45 min |
+| **18** | **[Faire le ménage dans le registre des cheminées](day18/README.md)**<br><sub>🎯 faire le ménage dans le registre des cheminées</sub> | Avant d'appliquer une règle, vérifiez ce qui disparaîtrait et comment vous pourriez le récupérer. | `AI Mindset` `Testing` | 🔀 IA facultative<br>⏱️ 30 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>

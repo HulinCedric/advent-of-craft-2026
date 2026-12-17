@@ -1,0 +1,11 @@
+-- Tidy rules for the Chimney Registry.
+--
+-- Each rule starts with a line "-- rule: <name>" followed by one SELECT that returns
+-- the ids of the chimneys to remove.
+--
+--   sbt "run tidy --dry-run"   shows what each rule would remove
+--   sbt "run tidy"             removes it
+--
+-- Example:
+--   -- rule: chimneys surveyed before 1900
+--   SELECT id FROM chimney WHERE surveyed_in < 1900;
