@@ -31,5 +31,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **16** | **[Elf Payroll, the union decides](day16/README_EN.md)**<br><sub>🎯 keep the union's promises</sub> | One rule, one home: in the scenarios, in the union's words, and in the code | `Testing` `Refactoring` | 🤖 With AI<br>⏱️ 40 min |
 | **17** | **[The Night Shift](day17/README_EN.md)**<br><sub>🎯 get Opustelius through the night</sub> | Reverse-engineer the rules behind a system and write them so a newcomer can find the one that explains what they see. | `Agentic Engineering` `Design` | 🤖 With AI<br>⏱️ 45 min |
 | **18** | **[Tidy the Chimney Registry](day18/README_EN.md)**<br><sub>🎯 tidy the chimney registry</sub> | Before you apply a rule, check what would disappear and how you'd get it back. | `AI Mindset` `Testing` | 🔀 AI optional<br>⏱️ 30 min |
+| **19** | **[The Flaky Control Center](day19/README_EN.md)**<br><sub>🎯 get the pipeline back to green</sub> | When someone calls a test flaky, treat it like a bug report. Can you make it fail every time? | `Debugging` `Testing` | 🤖 With AI<br>⏱️ 30 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>

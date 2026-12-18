@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+*.received.*
+.idea/
+.vscode/
+.approval_tests_temp/
+reports/
+.stryker-tmp/
+test-results/
+playwright-report/
+blob-report/
