@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="watchmaker/src/Watchmaker/Watchmaker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="watchmaker/tests/Watchmaker.Tests/Watchmaker.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,13 @@
+# Station profiles, one line per station.
+# intake  pairing window for warnings, in seconds
+# hold    signature hold, in seconds (- for the standard hold)
+# feeds   the station this one supplies (- for none)
+# code    telegraph code
+# peal    bell pattern
+#
+# station    intake  hold  feeds  code  peal   revised
+PUMPS        90      -     MILL   PU    ..-    1998
+MILL         90      -     -      MI    -..    1998
+FOUNDRY      90      -     -      FO    ...    2003
+SLEIGH       90      300   -      SL    .-.-   2009
+RESERVOIR    180     -     PUMPS  RE    --     1998
