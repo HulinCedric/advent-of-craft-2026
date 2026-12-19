@@ -32,5 +32,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **17** | **[La relève](day17/README.md)**<br><sub>🎯 aidez Opustelius à tenir jusqu'au matin</sub> | Retrouver les règles de fonctionnement d'un système et les documenter pour qu'un nouveau venu puisse identifier celle qui explique ce qu'il observe. | `Agentic Engineering` `Design` | 🤖 Avec IA<br>⏱️ 45 min |
 | **18** | **[Faire le ménage dans le registre des cheminées](day18/README.md)**<br><sub>🎯 faire le ménage dans le registre des cheminées</sub> | Avant d'appliquer une règle, vérifiez ce qui disparaîtrait et comment vous pourriez le récupérer. | `AI Mindset` `Testing` | 🔀 IA facultative<br>⏱️ 30 min |
 | **19** | **[Le Centre de contrôle capricieux](day19/README.md)**<br><sub>🎯 remettre le pipeline au vert</sub> | Quand on vous dit qu'un test est flaky, prenez le signalement au sérieux. Saurez-vous reproduire l'échec à tous les coups ? | `Debugging` `Testing` | 🤖 Avec IA<br>⏱️ 30 min |
+| **20** | **[La charte des crafters du pôle Nord](day20/README.md)**<br><sub>🎯 écrivez vos principes dans la charte</sub> | Une charte tient quand ceux qui la suivent en ont écrit les principes et savent pourquoi chacun y est. | `Community` | 🔀 IA facultative<br>⏱️ 20 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>
