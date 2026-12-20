@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; background: #0e1b22; color: #e6f1f3; }
+header { display: flex; align-items: baseline; gap: 2rem; }
+#save-state { color: #7fd1c7; }
+#systems { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.system { border: 1px solid #2c4a55; border-radius: 6px; padding: 1rem; }
+.system h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.status { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.status.restored { color: #7fd1c7; }
+.status.in-progress { color: #e0b15a; }
+.status.down { color: #e0705a; }
+textarea { width: 100%; min-height: 4rem; margin-top: .5rem; background: #13262e; color: inherit; border: 1px solid #2c4a55; }

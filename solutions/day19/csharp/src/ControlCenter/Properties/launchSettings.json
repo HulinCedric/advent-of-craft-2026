@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "dev": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:3000",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    "start": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:3000",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Production" }
+    }
+  }
+}

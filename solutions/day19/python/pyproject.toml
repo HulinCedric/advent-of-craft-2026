@@ -1,0 +1,22 @@
+[project]
+name = "control-center"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["flask>=3.1"]
+
+[project.scripts]
+control-center = "control_center.server:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "pytest-playwright>=0.10"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/control_center"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--browser=chromium", "--tracing=retain-on-failure", "--output=test-results"]
