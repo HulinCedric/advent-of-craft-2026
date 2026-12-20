@@ -33,5 +33,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **18** | **[Tidy the Chimney Registry](day18/README_EN.md)**<br><sub>🎯 tidy the chimney registry</sub> | Before you apply a rule, check what would disappear and how you'd get it back. | `AI Mindset` `Testing` | 🔀 AI optional<br>⏱️ 30 min |
 | **19** | **[The Flaky Control Center](day19/README_EN.md)**<br><sub>🎯 get the pipeline back to green</sub> | When someone calls a test flaky, treat it like a bug report. Can you make it fail every time? | `Debugging` `Testing` | 🤖 With AI<br>⏱️ 30 min |
 | **20** | **[North Pole Crafters' Charter](day20/README_EN.md)**<br><sub>🎯 write your principles into the charter</sub> | A charter holds when the people who follow it wrote its principles and know why each is there. | `Community` | 🔀 AI optional<br>⏱️ 20 min |
+| **21** | **[A New Breach in the Water Network's Architecture](day21/README_EN.md)**<br><sub>🎯 protect the water distribution domain</sub> | A green architecture suite only protects the boundaries it explicitly checks. | `Design` `Refactoring` | 🔀 AI optional<br>⏱️ 30 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>

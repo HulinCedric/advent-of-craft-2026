@@ -33,5 +33,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **18** | **[Faire le ménage dans le registre des cheminées](day18/README.md)**<br><sub>🎯 faire le ménage dans le registre des cheminées</sub> | Avant d'appliquer une règle, vérifiez ce qui disparaîtrait et comment vous pourriez le récupérer. | `AI Mindset` `Testing` | 🔀 IA facultative<br>⏱️ 30 min |
 | **19** | **[Le Centre de contrôle capricieux](day19/README.md)**<br><sub>🎯 remettre le pipeline au vert</sub> | Quand on vous dit qu'un test est flaky, prenez le signalement au sérieux. Saurez-vous reproduire l'échec à tous les coups ? | `Debugging` `Testing` | 🤖 Avec IA<br>⏱️ 30 min |
 | **20** | **[La charte des crafters du pôle Nord](day20/README.md)**<br><sub>🎯 écrivez vos principes dans la charte</sub> | Une charte tient quand ceux qui la suivent en ont écrit les principes et savent pourquoi chacun y est. | `Community` | 🔀 IA facultative<br>⏱️ 20 min |
+| **21** | **[Une nouvelle brèche dans l'architecture du réseau d'eau](day21/README.md)**<br><sub>🎯 protégez le domaine de l'eau</sub> | Une suite de tests d'architecture verte ne protège que les frontières qu'elle vérifie. | `Design` `Refactoring` | 🔀 IA facultative<br>⏱️ 30 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>
