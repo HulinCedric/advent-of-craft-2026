@@ -34,5 +34,6 @@ Each challenge is independent: start with whichever one tempts you. The full cal
 | **19** | **[The Flaky Control Center](day19/README_EN.md)**<br><sub>🎯 get the pipeline back to green</sub> | When someone calls a test flaky, treat it like a bug report. Can you make it fail every time? | `Debugging` `Testing` | 🤖 With AI<br>⏱️ 30 min |
 | **20** | **[North Pole Crafters' Charter](day20/README_EN.md)**<br><sub>🎯 write your principles into the charter</sub> | A charter holds when the people who follow it wrote its principles and know why each is there. | `Community` | 🔀 AI optional<br>⏱️ 20 min |
 | **21** | **[A New Breach in the Water Network's Architecture](day21/README_EN.md)**<br><sub>🎯 protect the water distribution domain</sub> | A green architecture suite only protects the boundaries it explicitly checks. | `Design` `Refactoring` | 🔀 AI optional<br>⏱️ 30 min |
+| **22** | **[The Last Litre](day22/README_EN.md)**<br><sub>🎯 uphold the Water Agreement</sub> | A rule that must hold every night is a property, not an example. And the town decides, not the agent that recommends. | `Testing` `AI Mindset` | 🔀 AI optional<br>⏱️ 40 min |
 
 <sub>🤖 with your AI assistant · ✋ assistant off, completions included · 🔀 your call</sub>
