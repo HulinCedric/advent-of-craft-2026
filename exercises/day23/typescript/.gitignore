@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.received.*
+.idea/
+.vscode/
+
+# the Post Office run of the day (receipts, slips, signatures, pile)
+run/

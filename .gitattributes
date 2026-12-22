@@ -11,3 +11,4 @@ mvnw text eol=lf
 *.jpg binary
 *.webp binary
 *.jar binary
+post text eol=lf

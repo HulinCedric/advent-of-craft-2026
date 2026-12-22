@@ -1,0 +1,16 @@
+bin/
+obj/
+TestResults/
+*.trx
+*.user
+*.received.*
+.vs/
+.idea/
+StrykerOutput/
+coverage.json
+
+# Reqnroll generated code-behind
+*.feature.cs
+
+# the Post Office run of the day (receipts, slips, signatures, pile)
+run/

@@ -35,5 +35,6 @@ Chaque défi est indépendant : commencez par celui qui vous tente. Le calendrie
 | **20** | **[La charte des crafters du pôle Nord](day20/README.md)**<br><sub>🎯 écrivez vos principes dans la charte</sub> | Une charte tient quand ceux qui la suivent en ont écrit les principes et savent pourquoi chacun y est. | `Community` | 🔀 IA facultative<br>⏱️ 20 min |
 | **21** | **[Une nouvelle brèche dans l'architecture du réseau d'eau](day21/README.md)**<br><sub>🎯 protégez le domaine de l'eau</sub> | Une suite de tests d'architecture verte ne protège que les frontières qu'elle vérifie. | `Design` `Refactoring` | 🔀 IA facultative<br>⏱️ 30 min |
 | **22** | **[La dernière goutte](day22/README.md)**<br><sub>🎯 garantir l'Accord de l'eau</sub> | Une règle vraie toutes les nuits s'écrit comme une propriété, pas comme un exemple. Et c'est la ville qui décide, pas l'agent qui recommande. | `Testing` `AI Mindset` | 🔀 IA facultative<br>⏱️ 40 min |
+| **23** | **[L'usine à lettres](day23/README.md)**<br><sub>🎯 moderniser l'usine à lettres</sub> | Savoir quand faire confiance à son agent, quand imposer une règle dans le code et quand reprendre la main. | `Agentic Engineering` | 🤖 Avec IA<br>⏱️ 50 min |
 
 <sub>🤖 avec votre assistant IA · ✋ assistant coupé, complétions comprises · 🔀 à vous de voir</sub>

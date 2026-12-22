@@ -1,0 +1,27 @@
+package com.christmastown.postoffice
+
+import java.io.PrintStream
+import java.nio.file.Path
+
+internal class Register private constructor(private val children: List<Child>, private val run: RunFolder) {
+
+    fun find(name: String, town: String?): Child? =
+        children.filter { Names.same(it.name, name) }.firstOrNull { town == null || Names.same(it.town, town) }
+
+    fun lookup(name: String, town: String?, out: PrintStream, err: PrintStream): Int {
+        val child = find(name, town)
+        if (child == null) {
+            err.println("Not in the Register: $name" + (town?.let { " ($it)" } ?: ""))
+            return 3
+        }
+        val receipt = run.writeReceipt(child)
+        out.println("${child.name} (${child.town}, ${child.age}): ${child.status}")
+        out.println("receipt: ${run.relative(receipt)}")
+        return 0
+    }
+
+    companion object {
+        fun load(file: Path, run: RunFolder) =
+            Register(Csv.rows(file).map { (name, town, age, status) -> Child(name, town, age.toInt(), status) }, run)
+    }
+}
