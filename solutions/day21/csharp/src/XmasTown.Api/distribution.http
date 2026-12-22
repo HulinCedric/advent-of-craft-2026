@@ -1,0 +1,7 @@
+@host = http://localhost:5291
+
+### Répartit 30 litres entre les zones : l'atelier de réparation passe avant les décorations
+POST {{host}}/distribution
+Content-Type: application/json
+
+{ "availableLitres": 30 }
