@@ -1,0 +1,12 @@
+using ChristmasTown.Logistics.AcrossTheTown;
+
+namespace ChristmasTown.Logistics.Workshop.BuildBatches;
+
+public sealed record BuildBatch(
+    BuildBatchNumber Number,
+    DateOnly DueOn,
+    Toy Toy,
+    IReadOnlyList<LetterNumber> ForWishesInLetters,
+    Elf MadeBy,
+    Elf CheckedBy,
+    BuildBatchStatus Status);
