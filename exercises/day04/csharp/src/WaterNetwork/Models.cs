@@ -10,5 +10,11 @@ public sealed record Measurement(
 public sealed record StationHealth(
     string StationName,
     double Pressure,
-    DateTimeOffset? RecordedAt);
-
+    DateTimeOffset? RecordedAt)
+{
+    public static StationHealth From(Station station, Measurement? measurement)
+        => new(
+            station.Name,
+            measurement?.Pressure ?? 0,
+            measurement?.RecordedAt);
+}
