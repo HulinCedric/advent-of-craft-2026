@@ -1,17 +1,96 @@
-# standard
-e01 REG 456.00
-e02 REG 580.00
-e03 REG 440.00
-e06 REFUSED Timesheet above weekly cap for e06
-# night shift
-e04 REG 496.80
-e05 REG 532.00
-e07 REFUSED Timesheet above weekly cap for e07
-# peak season
-e01 REG 501.60
-e02 REG 638.00
-e03 REG 556.60
-e06 REFUSED Timesheet above weekly cap for e06
-# overtime
-e06 OT 1170.00
-e07 OT 1200.00
+# standard, week of 2026-12-07
+e01 REG 456
+e02 REG 580
+e03 REG 440
+e04 REG 468
+e05 REG 500
+e06 REFUSED InvalidOperationException: Timesheet above weekly cap for e06
+e07 REFUSED InvalidOperationException: Timesheet above weekly cap for e07
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 REG 540
+e10 REFUSED InvalidOperationException: Timesheet above weekly cap for e10
+e11 REG 453.13
+# night shift, week of 2026-12-07
+e01 REG 486.4
+e02 REG 612
+e03 REG 472
+e04 REG 496.8
+e05 REG 532
+e06 REFUSED InvalidOperationException: Timesheet above weekly cap for e06
+e07 REFUSED InvalidOperationException: Timesheet above weekly cap for e07
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 REG 572
+e10 REFUSED InvalidOperationException: Timesheet above weekly cap for e10
+e11 REG 482.13
+# peak season, week of 2026-12-07
+e01 REG 501.6
+e02 REG 638
+e03 REG 556.6
+e04 REG 543.6
+e05 REG 640.2
+e06 REFUSED InvalidOperationException: Timesheet above weekly cap for e06
+e07 REFUSED InvalidOperationException: Timesheet above weekly cap for e07
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 REG 712.8
+e10 REFUSED InvalidOperationException: Timesheet above weekly cap for e10
+e11 REG 498.44
+# overtime, week of 2026-12-07
+e01 OT 684
+e02 OT 870
+e03 OT 759
+e04 OT 936
+e05 OT 1100
+e06 OT 1170
+e07 OT 1200
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 OT 972
+e10 OT 992.25
+e11 OT 679.69
+# standard, week of 2026-12-21
+e01 REG 456
+e02 ON-CALL 1160
+e03 REG 440
+e04 REG 468
+e05 REFUSED InvalidOperationException: Not enough rest for e05
+e06 REFUSED InvalidOperationException: Timesheet above weekly cap for e06
+e07 ON-CALL 1800
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 REG 540
+e10 REFUSED InvalidOperationException: Timesheet above weekly cap for e10
+e11 REG 453.13
+# night shift, week of 2026-12-21
+e01 REG 486.4
+e02 ON-CALL 1160
+e03 REG 472
+e04 REG 496.8
+e05 REFUSED InvalidOperationException: Not enough rest for e05
+e06 REFUSED InvalidOperationException: Timesheet above weekly cap for e06
+e07 ON-CALL 1800
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 REG 572
+e10 REFUSED InvalidOperationException: Timesheet above weekly cap for e10
+e11 REG 482.13
+# peak season, week of 2026-12-21
+e01 REG 501.6
+e02 ON-CALL 1160
+e03 REG 556.6
+e04 REG 543.6
+e05 REFUSED InvalidOperationException: Not enough rest for e05
+e06 REFUSED InvalidOperationException: Timesheet above weekly cap for e06
+e07 ON-CALL 1800
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 REG 712.8
+e10 REFUSED InvalidOperationException: Timesheet above weekly cap for e10
+e11 REG 498.44
+# overtime, week of 2026-12-21
+e01 OT 684
+e02 ON-CALL 1160
+e03 OT 759
+e04 OT 936
+e05 REFUSED InvalidOperationException: Not enough rest for e05
+e06 OT 1170
+e07 ON-CALL 1800
+e08 REFUSED ArgumentException: No valid contract for e08
+e09 OT 972
+e10 OT 992.25
+e11 OT 679.69
